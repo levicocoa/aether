@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: #0a0a0b;
+  color: #e4e4ea;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+::selection {
+  background-color: #c8b8a0;
+  color: #0a0a0b;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #26262b;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #353540;
+}
+
+@layer components {
+  .surface {
+    @apply bg-ink-900 border border-ink-800 rounded-xl;
+  }
+
+  .surface-hover {
+    @apply transition-colors duration-200 hover:bg-ink-850 hover:border-ink-700;
+  }
+
+  .text-muted {
+    @apply text-ink-400;
+  }
+
+  .text-subtle {
+    @apply text-ink-500;
+  }
+
+  .btn-primary {
+    @apply bg-accent text-ink-950 font-medium px-4 py-2 rounded-lg transition-all duration-200 hover:bg-accent-soft active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-ink-800 text-ink-200 font-medium px-4 py-2 rounded-lg border border-ink-700 transition-all duration-200 hover:bg-ink-700 hover:border-ink-600 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply text-ink-300 font-medium px-3 py-2 rounded-lg transition-all duration-200 hover:bg-ink-800 hover:text-ink-100;
+  }
+
+  .input-field {
+    @apply bg-ink-850 border border-ink-700 rounded-lg px-4 py-3 text-ink-100 placeholder:text-ink-500 focus:outline-none focus:border-ink-600 focus:ring-1 focus:ring-ink-600 transition-all duration-200;
+  }
+
+  .divider {
+    @apply border-t border-ink-800;
+  }
+}
