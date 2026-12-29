@@ -1,17 +1,21 @@
 # Aether
 
-A premium AI chatting platform — calm, considered, and beautifully simple.
+A cinematic streaming interface with an original dark visual design, smooth motion, and simulated playback.
 
-## Features
+## Streaming home
 
-- **Homepage** — marketing site with hero, features, and CTAs
-- **Chat interface** — full conversation experience with mock AI responses
-- **Conversation history** — sidebar with persistent chat history (localStorage)
-- **Model selector** — 4 fake models with different personalities
-- **Settings panel** — temperature, font size, toggles, default model
-- **Explore page** — browse and select models
-- **Responsive design** — works on desktop and mobile
-- **Smooth animations** — Framer Motion powered transitions
+- Responsive hero billboard and horizontal content rows
+- Hover-activated trailer simulations with animated artwork and progress
+- Search across titles, genres, and cast
+- Series, films, new releases, and My List views
+- Persistent My List stored in localStorage
+- Detailed title modal with related titles
+- Simulated player with play/pause, seeking, skip controls, volume, speed, and fullscreen
+- Original demo titles; no API key is required
+
+The existing chat, explore, and settings routes remain available at `/chat`, `/explore`, and `/settings`. The original marketing page is available at `/welcome`.
+
+All playback is simulated. Artwork is sourced from Unsplash, and no media is streamed.
 
 ## Tech stack
 

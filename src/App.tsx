@@ -9,8 +9,9 @@ import { ExplorePage } from './pages/ExplorePage';
 import { SettingsPage } from './pages/SettingsPage';
 import { useConversations, useSettings } from './hooks/useApp';
 import { DEFAULT_MODEL } from './data/models';
+import { StreamingPage } from './pages/StreamingPage';
 
-function AppContent() {
+function AetherApp() {
   const navigate = useNavigate();
   const location = useLocation();
   const [sidebarOpen, setSidebarOpen] = useState(true);
@@ -55,7 +56,7 @@ function AppContent() {
   }, [updateSettings]);
 
   const pageTitle =
-    location.pathname === '/' ? undefined :
+    location.pathname === '/welcome' ? undefined :
     location.pathname === '/explore' ? 'Explore models' :
     location.pathname === '/settings' ? 'Settings' :
     activeConversation?.title || 'New conversation';
@@ -90,7 +91,7 @@ function AppContent() {
             className="flex-1 flex flex-col min-h-0"
           >
             <Routes location={location}>
-              <Route path="/" element={<HomePage />} />
+              <Route path="/welcome" element={<HomePage />} />
               <Route path="/chat" element={
                 <ChatPage
                   conversation={activeConversation}
@@ -126,6 +127,11 @@ function AppContent() {
       </div>
     </div>
   );
+}
+
+function AppContent() {
+  const location = useLocation();
+  return location.pathname === '/' ? <StreamingPage /> : <AetherApp />;
 }
 
 export default function App() {
