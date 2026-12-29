@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, MessageSquare, Compass, Shield, Zap, Layers } from 'lucide-react';
+import { ArrowRight, Sparkles, MessageSquare, Compass, Shield, Zap, Layers, PenTool, Search, Bot, Quote } from 'lucide-react';
+import { Backdrop } from '../components/ui/Backdrop';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -11,13 +12,49 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.15 } },
 };
 
+const TESTIMONIALS = [
+  {
+    quote: 'Finally, an AI that doesn\'t feel like a slot machine. Aether just gets out of the way and lets me think.',
+    author: 'Sarah K.',
+    role: 'Product Designer',
+  },
+  {
+    quote: 'The calmest interface I\'ve used. It\'s like having a thoughtful colleague, not a vending machine.',
+    author: 'Marcus T.',
+    role: 'Engineer',
+  },
+  {
+    quote: 'I\'ve tried everything. Aether is the first one that actually respects my attention.',
+    author: 'Elena R.',
+    role: 'Writer',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Is Aether free to use?',
+    a: 'Yes. Aether is completely free during our beta. No credit card, no sign-up required.',
+  },
+  {
+    q: 'What makes Aether different?',
+    a: 'We designed Aether around calm, intentional interaction. No dark patterns, no engagement hooks. Just you and your thoughts.',
+  },
+  {
+    q: 'How private is my data?',
+    a: 'Your conversations stay in your browser. We don\'t track, we don\'t sell, we don\'t train on your data.',
+  },
+  {
+    q: 'Which models are available?',
+    a: 'Four specialized models: Aether 1 (balanced), Aether 1 Pro (deep reasoning), Aether Mini (fast), and Aether Codec (coding).',
+  },
+];
+
 export function HomePage() {
   return (
     <div className="flex-1 overflow-y-auto grain relative">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-ink-900/60 via-ink-950 to-ink-950" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-copper/[0.03] rounded-full blur-[150px]" />
+        <Backdrop variant="hero" />
         <div className="relative max-w-6xl mx-auto px-6 py-32 md:py-48 text-center">
           <motion.div
             initial="hidden"
@@ -78,9 +115,35 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Manifesto */}
+      {/* Stats bar */}
       <section className="border-y border-ink-800/40 bg-ink-900/30">
-        <div className="max-w-4xl mx-auto px-6 py-24 text-center">
+        <div className="max-w-6xl mx-auto px-6 py-10">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {[
+              { value: '4', label: 'Specialized models' },
+              { value: '128K', label: 'Context window' },
+              { value: '0', label: 'Tracking pixels' },
+              { value: '∞', label: 'Conversations' },
+            ].map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+              >
+                <div className="text-3xl md:text-4xl font-serif text-copper-soft mb-2">{stat.value}</div>
+                <div className="text-sm text-ink-500">{stat.label}</div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Manifesto */}
+      <section className="relative py-24">
+        <Backdrop variant="glow" />
+        <div className="relative max-w-4xl mx-auto px-6 text-center">
           <motion.blockquote
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -106,14 +169,14 @@ export function HomePage() {
       </section>
 
       {/* Features */}
-      <section className="max-w-6xl mx-auto px-6 py-28">
+      <section className="max-w-6xl mx-auto px-6 py-24">
         <motion.div
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           variants={fadeUp}
-          className="text-center mb-24"
+          className="text-center mb-20"
         >
           <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
             Designed for focus
@@ -123,7 +186,7 @@ export function HomePage() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {[
             {
               icon: MessageSquare,
@@ -140,13 +203,28 @@ export function HomePage() {
               title: 'Fast when it matters',
               description: 'From quick answers to deep reasoning, Aether adapts to the pace you need.',
             },
+            {
+              icon: PenTool,
+              title: 'Writing assistance',
+              description: 'Draft, edit, and refine your words with an AI that understands tone and intent.',
+            },
+            {
+              icon: Search,
+              title: 'Deep research',
+              description: 'Explore complex topics with models trained to think critically and cite sources.',
+            },
+            {
+              icon: Bot,
+              title: 'Code companion',
+              description: 'A dedicated coding model that understands your stack and helps you ship faster.',
+            },
           ].map((feature, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: i * 0.2, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -6 }}
               className="card card-interactive p-8"
             >
@@ -164,8 +242,89 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* How it works */}
+      <section className="border-y border-ink-800/40 bg-ink-900/20 py-24">
+        <div className="max-w-6xl mx-auto px-6">
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-100px' }}
+            transition={{ duration: 0.8 }}
+            variants={fadeUp}
+            className="text-center mb-16"
+          >
+            <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
+              How it works
+            </h2>
+            <p className="text-ink-500 max-w-lg mx-auto text-lg">
+              Three steps. That&rsquo;s it.
+            </p>
+          </motion.div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              { step: '01', title: 'Open a chat', description: 'No sign-up. No friction. Just click and start typing.' },
+              { step: '02', title: 'Pick your model', description: 'Choose from four specialized models tuned for different tasks.' },
+              { step: '03', title: 'Start thinking', description: 'Ask questions, explore ideas, or just think out loud.' },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.15, duration: 0.7 }}
+                className="text-center"
+              >
+                <div className="serif-display text-6xl text-copper/20 mb-4">{item.step}</div>
+                <h3 className="text-xl font-medium text-ink-100 mb-3">{item.title}</h3>
+                <p className="text-ink-500 leading-relaxed">{item.description}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Testimonials */}
+      <section className="max-w-6xl mx-auto px-6 py-24">
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.8 }}
+          variants={fadeUp}
+          className="text-center mb-16"
+        >
+          <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
+            Loved by thinkers
+          </h2>
+          <p className="text-ink-500 max-w-lg mx-auto text-lg">
+            Don&rsquo;t just take our word for it.
+          </p>
+        </motion.div>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {TESTIMONIALS.map((t, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.15, duration: 0.7 }}
+              className="card p-6"
+            >
+              <Quote className="w-6 h-6 text-copper/40 mb-4" />
+              <p className="text-ink-300 italic leading-relaxed mb-6">&ldquo;{t.quote}&rdquo;</p>
+              <div>
+                <div className="text-sm font-medium text-ink-200">{t.author}</div>
+                <div className="text-xs text-ink-600">{t.role}</div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
       {/* Models preview */}
-      <section className="max-w-6xl mx-auto px-6 py-28">
+      <section className="max-w-6xl mx-auto px-6 py-24">
         <motion.div
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -173,7 +332,7 @@ export function HomePage() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="card p-8 md:p-14 relative overflow-hidden"
         >
-          <div className="absolute top-0 right-0 w-96 h-96 bg-copper/[0.04] rounded-full blur-[100px] -translate-y-1/2 translate-x-1/2" />
+          <Backdrop variant="glow" />
           <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-md">
               <div className="flex items-center gap-2 mb-4">
@@ -197,34 +356,69 @@ export function HomePage() {
         </motion.div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-28 text-center">
+      {/* FAQ */}
+      <section className="max-w-3xl mx-auto px-6 py-24">
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: '-100px' }}
+          transition={{ duration: 0.8 }}
+          variants={fadeUp}
+          className="text-center mb-16"
         >
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-            className="w-16 h-16 rounded-3xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center mx-auto mb-10"
-          >
-            <Sparkles className="w-8 h-8 text-copper-soft" />
-          </motion.div>
           <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Begin your next conversation
+            Questions?
           </h2>
-          <p className="text-ink-500 mb-12 max-w-md mx-auto text-lg">
-            No sign-up required. Just open a chat and start thinking.
-          </p>
-          <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }} className="inline-block">
-            <Link to="/chat" className="btn-primary inline-flex items-center gap-2 px-10 py-4 text-base">
-              Open Aether
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-          </motion.div>
         </motion.div>
+
+        <div className="space-y-4">
+          {FAQS.map((faq, i) => (
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.1, duration: 0.6 }}
+              className="card p-6"
+            >
+              <h3 className="text-lg font-medium text-ink-100 mb-2">{faq.q}</h3>
+              <p className="text-ink-500 leading-relaxed">{faq.a}</p>
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="relative py-24 overflow-hidden">
+        <Backdrop variant="glow" />
+        <div className="relative max-w-6xl mx-auto px-6 text-center">
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              className="w-16 h-16 rounded-3xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center mx-auto mb-10"
+            >
+              <Sparkles className="w-8 h-8 text-copper-soft" />
+            </motion.div>
+            <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
+              Begin your next conversation
+            </h2>
+            <p className="text-ink-500 mb-12 max-w-md mx-auto text-lg">
+              No sign-up required. Just open a chat and start thinking.
+            </p>
+            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }} className="inline-block">
+              <Link to="/chat" className="btn-primary inline-flex items-center gap-2 px-10 py-4 text-base">
+                Open Aether
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* Footer */}

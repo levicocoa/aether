@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Check, Zap, Code2, Brain, Gauge, ArrowRight } from 'lucide-react';
 import { MODELS } from '../data/models';
+import { Backdrop } from '../components/ui/Backdrop';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 32 },
@@ -22,7 +23,8 @@ interface ExplorePageProps {
 export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
   return (
     <div className="flex-1 overflow-y-auto grain relative">
-      <div className="max-w-3xl mx-auto px-6 py-20">
+      <Backdrop variant="subtle" />
+      <div className="relative max-w-3xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           animate="visible"
