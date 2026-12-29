@@ -79,7 +79,7 @@ export function DetailModal({
           <div className="absolute inset-0 bg-gradient-to-t from-[#141414] via-black/20 to-black/10" />
           <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.35em] text-rose-400">
-              Aether Original
+              Nova Original
             </p>
             <h2 className="max-w-xl text-3xl font-black uppercase leading-none tracking-tight text-white sm:text-5xl">
               {title.title}

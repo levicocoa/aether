@@ -1,5 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { AnimatePresence, motion, useScroll, useSpring, useTransform } from 'framer-motion';
 import {
   Bell,
   Check,
@@ -23,9 +23,30 @@ import { MediaCard } from '../components/streaming/MediaCard';
 import { DetailModal } from '../components/streaming/DetailModal';
 import { PlayerModal } from '../components/streaming/PlayerModal';
 
-type NavItem = 'Home' | 'Series' | 'Films' | 'New & Popular' | 'My List';
+type NavItem = 'Home' | 'Series' | 'Films' | 'New & Popular' | 'Top 10' | 'Continue Watching' | 'Genres' | 'My List';
 
-const navItems: NavItem[] = ['Home', 'Series', 'Films', 'New & Popular', 'My List'];
+const navItems: NavItem[] = [
+  'Home',
+  'Series',
+  'Films',
+  'New & Popular',
+  'Top 10',
+  'Continue Watching',
+  'Genres',
+  'My List',
+];
+
+interface Row {
+  title: string;
+  ids: string[];
+  ranked?: boolean;
+  showProgress?: boolean;
+}
+
+const topTenIds = [...catalog]
+  .sort((a, b) => b.match - a.match)
+  .slice(0, 10)
+  .map((item) => item.id);
 
 const baseRows = [
   {
@@ -33,7 +54,7 @@ const baseRows = [
     ids: ['echoes-of-tomorrow', 'neon-requiem', 'silent-orbit', 'the-last-horizon', 'parallel', 'crimson-current'],
   },
   {
-    title: 'Aether Originals',
+    title: 'Nova Originals',
     ids: ['echoes-of-tomorrow', 'silent-orbit', 'kingdom-of-ash', 'after-the-static', 'the-glass-city', 'deep-signal'],
   },
   {
@@ -50,20 +71,86 @@ const baseRows = [
   },
 ];
 
-interface Row {
+const genreOptions = [
+  'All',
+  ...Array.from(new Set(catalog.flatMap((item) => item.genres))).sort(),
+];
+
+const readMyList = () => {
+  try {
+    const stored = localStorage.getItem('nova-my-list') ?? localStorage.getItem('aether-my-list');
+    if (!stored) {
+      return ['echoes-of-tomorrow', 'silent-orbit'];
+    }
+    const parsed: unknown = JSON.parse(stored);
+    return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
+  } catch {
+    return [];
+  }
+};
+
+const readContinueWatching = (): Record<string, number> => {
+  try {
+    const stored = localStorage.getItem('nova-continue-watching');
+    if (!stored) {
+      return { 'echoes-of-tomorrow': 34, 'silent-orbit': 62 };
+    }
+    const parsed: unknown = JSON.parse(stored);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      return {};
+    }
+    const result: Record<string, number> = {};
+    Object.entries(parsed as Record<string, unknown>).forEach(([id, value]) => {
+      if (typeof value === 'number' && value >= 0 && value < 100) {
+        result[id] = value;
+      }
+    });
+    return result;
+  } catch {
+    return {};
+  }
+};
+
+interface EmptyStateProps {
+  icon: ReactNode;
   title: string;
-  ids: string[];
+  description: string;
+  onAction: () => void;
+}
+
+function EmptyState({ icon, title, description, onAction }: EmptyStateProps) {
+  return (
+    <section className="px-4 pt-16 sm:px-8 lg:px-12">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="rounded-2xl border border-white/10 bg-white/5 px-6 py-20 text-center"
+      >
+        {icon}
+        <h2 className="mt-4 text-2xl font-bold">{title}</h2>
+        <p className="mx-auto mt-2 max-w-md text-sm text-white/45">{description}</p>
+        <button
+          type="button"
+          onClick={onAction}
+          className="mt-6 rounded-md bg-white px-5 py-2.5 text-sm font-bold text-black transition-transform hover:scale-105"
+        >
+          Browse Trending
+        </button>
+      </motion.div>
+    </section>
+  );
 }
 
 interface MediaRowProps {
   row: Row;
   myList: string[];
+  progress: Record<string, number>;
   onOpen: (title: MediaTitle) => void;
   onPlay: (title: MediaTitle) => void;
   onToggleList: (title: MediaTitle) => void;
 }
 
-function MediaRow({ row, myList, onOpen, onPlay, onToggleList }: MediaRowProps) {
+function MediaRow({ row, myList, progress, onOpen, onPlay, onToggleList }: MediaRowProps) {
   const scroller = useRef<HTMLDivElement>(null);
   const items = row.ids.flatMap((id) => {
     const item = catalog.find((title) => title.id === id);
@@ -85,7 +172,13 @@ function MediaRow({ row, myList, onOpen, onPlay, onToggleList }: MediaRowProps) 
   }
 
   return (
-    <section className="group/row relative mb-3">
+    <motion.section
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.45 }}
+      className="group/row relative mb-3"
+    >
       <div className="mb-1 flex items-end justify-between px-4 sm:px-8 lg:px-12">
         <h2 className="text-lg font-semibold tracking-tight text-white/90 sm:text-xl">{row.title}</h2>
         <span className="text-xs text-white/25">{items.length} titles</span>
@@ -103,11 +196,13 @@ function MediaRow({ row, myList, onOpen, onPlay, onToggleList }: MediaRowProps) 
           ref={scroller}
           className="no-scrollbar flex snap-x gap-3 overflow-x-auto scroll-smooth px-4 py-6 sm:gap-4 sm:px-8 lg:px-12"
         >
-          {items.map((item) => (
+          {items.map((item, index) => (
             <MediaCard
               key={item.id}
               title={item}
               inList={myList.includes(item.id)}
+              rank={row.ranked ? index + 1 : undefined}
+              progress={row.showProgress ? progress[item.id] : undefined}
               onOpen={onOpen}
               onPlay={onPlay}
               onToggleList={onToggleList}
@@ -123,12 +218,13 @@ function MediaRow({ row, myList, onOpen, onPlay, onToggleList }: MediaRowProps) 
           <ChevronRight className="h-6 w-6" />
         </button>
       </div>
-    </section>
+    </motion.section>
   );
 }
 
 export function StreamingPage() {
   const [activeNav, setActiveNav] = useState<NavItem>('Home');
+  const [activeGenre, setActiveGenre] = useState('All');
   const [query, setQuery] = useState('');
   const [searchOpen, setSearchOpen] = useState(false);
   const [selected, setSelected] = useState<MediaTitle | null>(null);
@@ -136,18 +232,11 @@ export function StreamingPage() {
   const [muted, setMuted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [toast, setToast] = useState('');
-  const [myList, setMyList] = useState<string[]>(() => {
-    try {
-      const stored = localStorage.getItem('aether-my-list');
-      if (!stored) {
-        return ['echoes-of-tomorrow', 'silent-orbit'];
-      }
-      const parsed: unknown = JSON.parse(stored);
-      return Array.isArray(parsed) ? parsed.filter((id): id is string => typeof id === 'string') : [];
-    } catch {
-      return [];
-    }
-  });
+  const [myList, setMyList] = useState<string[]>(readMyList);
+  const [continueWatching, setContinueWatching] = useState<Record<string, number>>(readContinueWatching);
+  const { scrollY, scrollYProgress } = useScroll();
+  const scrollProgress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
+  const heroY = useTransform(scrollY, [0, 700], [0, 100]);
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 24);
@@ -157,8 +246,12 @@ export function StreamingPage() {
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('aether-my-list', JSON.stringify(myList));
+    localStorage.setItem('nova-my-list', JSON.stringify(myList));
   }, [myList]);
+
+  useEffect(() => {
+    localStorage.setItem('nova-continue-watching', JSON.stringify(continueWatching));
+  }, [continueWatching]);
 
   useEffect(() => {
     if (!toast) {
@@ -179,6 +272,7 @@ export function StreamingPage() {
 
   const navigate = (item: NavItem) => {
     setActiveNav(item);
+    setActiveGenre('All');
     setQuery('');
     setSearchOpen(false);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -195,7 +289,30 @@ export function StreamingPage() {
     setPlayerTitle(title);
   };
 
+  const handlePlaybackProgress = useCallback((id: string, progress: number) => {
+    setContinueWatching((current) => {
+      const next = { ...current };
+      if (progress >= 95) {
+        delete next[id];
+      } else {
+        next[id] = Math.round(progress * 10) / 10;
+      }
+      return next;
+    });
+  }, []);
+
+  const playNext = useCallback(() => {
+    if (!playerTitle) {
+      return;
+    }
+    const index = catalog.findIndex((item) => item.id === playerTitle.id);
+    setPlayerTitle(catalog[(index + 1) % catalog.length]);
+  }, [playerTitle]);
+
   const rows = useMemo<Row[]>(() => {
+    const continueIds = catalog
+      .filter((item) => typeof continueWatching[item.id] === 'number')
+      .map((item) => item.id);
     if (activeNav === 'Series') {
       return [
         { title: 'Series', ids: catalog.filter((item) => item.type === 'series').map((item) => item.id) },
@@ -216,11 +333,26 @@ export function StreamingPage() {
         },
       ];
     }
+    if (activeNav === 'Top 10') {
+      return [{ title: 'Top 10', ids: topTenIds, ranked: true }];
+    }
+    if (activeNav === 'Continue Watching') {
+      return [{ title: 'Continue Watching', ids: continueIds, showProgress: true }];
+    }
+    if (activeNav === 'Genres') {
+      return [];
+    }
     if (activeNav === 'My List') {
       return [{ title: 'My List', ids: myList }];
     }
-    return baseRows;
-  }, [activeNav, myList]);
+    return [
+      baseRows[0],
+      { title: 'Continue Watching', ids: continueIds, showProgress: true },
+      baseRows[1],
+      { title: 'Top 10', ids: topTenIds, ranked: true },
+      ...baseRows.slice(2),
+    ];
+  }, [activeNav, continueWatching, myList]);
 
   const results = useMemo(() => {
     const normalized = query.trim().toLowerCase();
@@ -232,8 +364,17 @@ export function StreamingPage() {
     );
   }, [query]);
 
+  const genreItems = useMemo(
+    () => activeGenre === 'All' ? catalog : catalog.filter((item) => item.genres.includes(activeGenre)),
+    [activeGenre],
+  );
+
   return (
     <div className="min-h-screen bg-[#080808] text-white">
+      <motion.div
+        className="fixed inset-x-0 top-0 z-[60] h-0.5 origin-left bg-rose-500"
+        style={{ scaleX: scrollProgress }}
+      />
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
           scrolled || searchOpen ? 'bg-[#080808]/95 shadow-2xl shadow-black/30 backdrop-blur-xl' : 'bg-gradient-to-b from-black/85 to-transparent'
@@ -245,15 +386,15 @@ export function StreamingPage() {
             onClick={() => navigate('Home')}
             className="shrink-0 text-xl font-black tracking-[0.28em] text-white transition-opacity hover:opacity-80"
           >
-            AETHER<span className="text-rose-500">.</span>
+            NOVA<span className="text-rose-500">.</span>
           </button>
-          <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-4 xl:flex" aria-label="Primary navigation">
             {navItems.map((item) => (
               <button
                 key={item}
                 type="button"
                 onClick={() => navigate(item)}
-                className={`relative py-2 text-sm transition-colors ${
+                className={`relative py-2 text-[13px] transition-colors ${
                   activeNav === item && !query ? 'font-semibold text-white' : 'text-white/55 hover:text-white/90'
                 }`}
               >
@@ -325,11 +466,11 @@ export function StreamingPage() {
               className="flex h-8 w-8 items-center justify-center rounded-md bg-gradient-to-br from-rose-500 to-orange-500 text-xs font-black text-white transition-transform hover:scale-110"
               aria-label="Profile"
             >
-              A
+              N
             </button>
           </div>
         </div>
-        <nav className="no-scrollbar flex gap-5 overflow-x-auto px-4 pb-3 lg:hidden" aria-label="Mobile navigation">
+        <nav className="no-scrollbar flex gap-5 overflow-x-auto px-4 pb-3 xl:hidden" aria-label="Mobile navigation">
           {navItems.map((item) => (
             <button
               key={item}
@@ -349,10 +490,11 @@ export function StreamingPage() {
         <motion.img
           src={featuredTitle.backdrop}
           alt=""
-          initial={{ opacity: 0, scale: 1.08 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 1.15 }}
+          animate={{ opacity: 1, scale: 1.08 }}
           transition={{ duration: 1.4, ease: 'easeOut' }}
-          className="absolute inset-0 h-full w-full object-cover"
+          style={{ y: heroY }}
+          className="absolute -top-24 left-0 h-[125%] w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/35 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-black/25" />
@@ -364,7 +506,7 @@ export function StreamingPage() {
           >
             <p className="mb-4 flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.35em] text-rose-400 sm:text-xs">
               <span className="h-px w-8 bg-rose-500" />
-              Aether Original
+              Nova Original
             </p>
             <h1 className="max-w-2xl text-5xl font-black uppercase leading-[0.95] tracking-tighter sm:text-7xl lg:text-8xl">
               {featuredTitle.title}
@@ -418,68 +560,113 @@ export function StreamingPage() {
       </section>
 
       <main className="relative z-10 -mt-8 pb-16">
-        {query ? (
-          <section className="px-4 pt-10 sm:px-8 lg:px-12">
-            <div className="mb-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Search</p>
-              <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Results for “{query}”</h2>
-              <p className="mt-2 text-sm text-white/45">{results.length} matching titles</p>
-            </div>
-            {results.length > 0 ? (
-              <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-                {results.map((item) => (
-                  <MediaCard
-                    key={item.id}
-                    title={item}
-                    fluid
-                    inList={myList.includes(item.id)}
-                    onOpen={setSelected}
-                    onPlay={openPlayer}
-                    onToggleList={toggleList}
-                  />
-                ))}
-              </motion.div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeNav}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.25 }}
+          >
+            {query ? (
+              <section className="px-4 pt-10 sm:px-8 lg:px-12">
+                <div className="mb-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Search</p>
+                  <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Results for “{query}”</h2>
+                  <p className="mt-2 text-sm text-white/45">{results.length} matching titles</p>
+                </div>
+                {results.length > 0 ? (
+                  <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                    {results.map((item) => (
+                      <MediaCard
+                        key={item.id}
+                        title={item}
+                        fluid
+                        inList={myList.includes(item.id)}
+                        onOpen={setSelected}
+                        onPlay={openPlayer}
+                        onToggleList={toggleList}
+                      />
+                    ))}
+                  </motion.div>
+                ) : (
+                  <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center">
+                    <Search className="mx-auto h-8 w-8 text-white/25" />
+                    <p className="mt-4 text-lg font-semibold">No titles found</p>
+                    <p className="mt-2 text-sm text-white/45">Try another title, genre, or person.</p>
+                  </div>
+                )}
+              </section>
+            ) : activeNav === 'Genres' ? (
+              <section className="px-4 pt-10 sm:px-8 lg:px-12">
+                <div className="mb-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-400">Explore</p>
+                  <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Browse by Genre</h2>
+                </div>
+                <div className="no-scrollbar mb-8 flex gap-2 overflow-x-auto pb-2">
+                  {genreOptions.map((genre) => (
+                    <motion.button
+                      layout
+                      key={genre}
+                      type="button"
+                      onClick={() => setActiveGenre(genre)}
+                      className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition-all ${
+                        activeGenre === genre
+                          ? 'bg-white text-black shadow-lg shadow-black/30'
+                          : 'border border-white/10 bg-white/5 text-white/60 hover:bg-white/10 hover:text-white'
+                      }`}
+                    >
+                      {genre}
+                    </motion.button>
+                  ))}
+                </div>
+                <motion.div layout className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+                  {genreItems.map((item) => (
+                    <MediaCard
+                      key={item.id}
+                      title={item}
+                      fluid
+                      inList={myList.includes(item.id)}
+                      onOpen={setSelected}
+                      onPlay={openPlayer}
+                      onToggleList={toggleList}
+                    />
+                  ))}
+                </motion.div>
+              </section>
+            ) : activeNav === 'My List' && myList.length === 0 ? (
+              <EmptyState
+                icon={<Plus className="mx-auto h-8 w-8 text-white/25" />}
+                title="Your list is waiting"
+                description="Add films and series with the plus button and they’ll appear here."
+                onAction={() => navigate('Home')}
+              />
+            ) : activeNav === 'Continue Watching' && Object.keys(continueWatching).length === 0 ? (
+              <EmptyState
+                icon={<Play className="mx-auto h-8 w-8 text-white/25" />}
+                title="Nothing in progress"
+                description="Start a title and your playback progress will be saved here."
+                onAction={() => navigate('Home')}
+              />
             ) : (
-              <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-16 text-center">
-                <Search className="mx-auto h-8 w-8 text-white/25" />
-                <p className="mt-4 text-lg font-semibold">No titles found</p>
-                <p className="mt-2 text-sm text-white/45">Try another title, genre, or person.</p>
-              </div>
+              rows.map((row) => (
+                <MediaRow
+                  key={`${activeNav}-${row.title}`}
+                  row={row}
+                  myList={myList}
+                  progress={continueWatching}
+                  onOpen={setSelected}
+                  onPlay={openPlayer}
+                  onToggleList={toggleList}
+                />
+              ))
             )}
-          </section>
-        ) : activeNav === 'My List' && myList.length === 0 ? (
-          <section className="px-4 pt-16 sm:px-8 lg:px-12">
-            <div className="rounded-2xl border border-white/10 bg-white/5 px-6 py-20 text-center">
-              <Plus className="mx-auto h-8 w-8 text-white/25" />
-              <h2 className="mt-4 text-2xl font-bold">Your list is waiting</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-white/45">
-                Add films and series with the plus button and they’ll appear here.
-              </p>
-              <button
-                type="button"
-                onClick={() => navigate('Home')}
-                className="mt-6 rounded-md bg-white px-5 py-2.5 text-sm font-bold text-black transition-transform hover:scale-105"
-              >
-                Browse Trending
-              </button>
-            </div>
-          </section>
-        ) : (
-          rows.map((row) => (
-            <MediaRow
-              key={`${activeNav}-${row.title}`}
-              row={row}
-              myList={myList}
-              onOpen={setSelected}
-              onPlay={openPlayer}
-              onToggleList={toggleList}
-            />
-          ))
-        )}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
       <footer className="border-t border-white/5 px-4 py-10 sm:px-8 lg:px-12">
-        <p className="text-sm font-black tracking-[0.3em] text-white/70">AETHER<span className="text-rose-500">.</span></p>
+        <p className="text-sm font-black tracking-[0.3em] text-white/70">NOVA<span className="text-rose-500">.</span></p>
         <p className="mt-3 max-w-xl text-xs leading-relaxed text-white/35">
           A fictional streaming experience. Titles are original demo content, artwork is sourced from Unsplash, and playback is simulated.
         </p>
@@ -500,7 +687,16 @@ export function StreamingPage() {
         )}
       </AnimatePresence>
       <AnimatePresence>
-        {playerTitle && <PlayerModal key={playerTitle.id} title={playerTitle} onClose={() => setPlayerTitle(null)} />}
+        {playerTitle && (
+          <PlayerModal
+            key={playerTitle.id}
+            title={playerTitle}
+            initialProgress={continueWatching[playerTitle.id] ?? 8}
+            onClose={() => setPlayerTitle(null)}
+            onProgress={handlePlaybackProgress}
+            onNext={playNext}
+          />
+        )}
       </AnimatePresence>
       <AnimatePresence>
         {toast && (
