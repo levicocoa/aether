@@ -34,11 +34,12 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
   };
 
   return (
-    <div className="p-4 md:p-6 border-t border-ink-800/40 bg-ink-950/90 backdrop-blur-xl">
-      <div className="max-w-3xl mx-auto">
+    <div className="p-6 md:p-8 border-t border-ink-800/40 bg-ink-950/90 backdrop-blur-xl">
+      <div className="max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 8 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
           className="relative"
         >
           <textarea
@@ -55,9 +56,10 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
           <motion.button
             whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
+            transition={{ duration: 0.2 }}
             onClick={handleSubmit}
             disabled={!value.trim() || isLoading}
-            className="absolute right-2.5 bottom-2.5 w-9 h-9 rounded-xl bg-copper text-ink-50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-lg shadow-copper/25 hover:bg-copper-soft"
+            className="absolute right-2.5 bottom-2.5 w-9 h-9 rounded-xl bg-copper text-ink-50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 shadow-lg shadow-copper/25 hover:bg-copper-soft"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -69,8 +71,8 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 0.3 }}
-          className="text-center mt-3"
+          transition={{ delay: 0.5, duration: 0.5 }}
+          className="text-center mt-4"
         >
           <span className="text-xs text-ink-600">
             Aether can make mistakes. Consider checking important information.

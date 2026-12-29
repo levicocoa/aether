@@ -3,7 +3,7 @@ import { Check, Zap, Code2, Brain, Gauge, ArrowRight } from 'lucide-react';
 import { MODELS } from '../data/models';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 32 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -22,21 +22,21 @@ interface ExplorePageProps {
 export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
   return (
     <div className="flex-1 overflow-y-auto grain relative">
-      <div className="max-w-4xl mx-auto px-6 py-16">
+      <div className="max-w-3xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           animate="visible"
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           variants={fadeUp}
-          className="mb-16"
+          className="mb-20"
         >
-          <h1 className="serif-display text-5xl text-ink-100 mb-4">Models</h1>
+          <h1 className="serif-display text-5xl md:text-6xl text-ink-100 mb-5">Models</h1>
           <p className="text-ink-500 text-lg">
             Each Aether model is tuned for a different kind of thinking.
           </p>
         </motion.div>
 
-        <div className="space-y-5">
+        <div className="space-y-6">
           {MODELS.map((model, i) => {
             const Icon = MODEL_ICONS[model.id] || Brain;
             const isSelected = model.id === currentModel;
@@ -45,7 +45,7 @@ export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
                 key={model.id}
                 initial="hidden"
                 animate="visible"
-                transition={{ duration: 0.4, delay: i * 0.1 }}
+                transition={{ duration: 0.6, delay: i * 0.15, ease: [0.16, 1, 0.3, 1] }}
                 variants={fadeUp}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.99 }}
@@ -57,7 +57,7 @@ export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
                 <div className="flex items-start gap-5">
                   <motion.div
                     whileHover={{ rotate: 360 }}
-                    transition={{ duration: 0.6 }}
+                    transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
                     className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
                       isSelected
                         ? 'bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 shadow-lg shadow-copper/10'
@@ -78,6 +78,7 @@ export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
                         <motion.span
                           initial={{ scale: 0 }}
                           animate={{ scale: 1 }}
+                          transition={{ type: 'spring', stiffness: 300, damping: 20 }}
                           className="flex items-center gap-1.5 text-xs text-copper-soft font-medium"
                         >
                           <span className="w-5 h-5 rounded-full bg-copper flex items-center justify-center">

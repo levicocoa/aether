@@ -108,18 +108,19 @@ export function CommandPalette({
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[80] bg-black/60 backdrop-blur-sm flex items-start justify-center pt-[15vh]"
+        transition={{ duration: 0.3 }}
+        className="fixed inset-0 z-[80] bg-black/70 backdrop-blur-md flex items-start justify-center pt-[15vh]"
         onClick={onClose}
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: -20 }}
+          initial={{ opacity: 0, scale: 0.96, y: -24 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: -20 }}
-          transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+          exit={{ opacity: 0, scale: 0.96, y: -24 }}
+          transition={{ type: 'spring', stiffness: 300, damping: 30 }}
           onClick={e => e.stopPropagation()}
           className="w-full max-w-lg mx-4 bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl shadow-black/60 overflow-hidden"
         >
-          <div className="flex items-center gap-3 px-4 py-3 border-b border-ink-800">
+          <div className="flex items-center gap-3 px-4 py-4 border-b border-ink-800">
             <Search className="w-4 h-4 text-ink-500" />
             <input
               autoFocus
@@ -130,7 +131,7 @@ export function CommandPalette({
             />
             <button
               onClick={onClose}
-              className="p-1 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-colors"
+              className="p-1.5 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-all duration-300"
             >
               <X className="w-4 h-4" />
             </button>
@@ -144,7 +145,7 @@ export function CommandPalette({
             ) : (
               Object.entries(grouped).map(([category, items]) => (
                 <div key={category} className="mb-2">
-                  <div className="text-[10px] text-ink-600 uppercase tracking-widest px-3 py-1.5 font-medium">
+                  <div className="text-[10px] text-ink-600 uppercase tracking-[0.3em] px-3 py-2 font-medium">
                     {category}
                   </div>
                   {items.map(cmd => {
@@ -155,12 +156,12 @@ export function CommandPalette({
                         key={cmd.id}
                         onClick={() => { cmd.action(); onClose(); }}
                         onMouseEnter={() => setSelectedIndex(idx)}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-left transition-colors ${
+                        className={`w-full flex items-center gap-3 px-3 py-3 rounded-xl text-left transition-all duration-200 ${
                           isSelected ? 'bg-ink-800' : 'hover:bg-ink-850'
                         }`}
                       >
-                        <cmd.icon className={`w-4 h-4 shrink-0 ${isSelected ? 'text-copper' : 'text-ink-500'}`} />
-                        <span className={`text-sm flex-1 truncate ${isSelected ? 'text-ink-100' : 'text-ink-300'}`}>
+                        <cmd.icon className={`w-4 h-4 shrink-0 transition-colors duration-200 ${isSelected ? 'text-copper-soft' : 'text-ink-500'}`} />
+                        <span className={`text-sm flex-1 truncate transition-colors duration-200 ${isSelected ? 'text-ink-100' : 'text-ink-300'}`}>
                           {cmd.label}
                         </span>
                         {isSelected && (
@@ -174,7 +175,7 @@ export function CommandPalette({
             )}
           </div>
 
-          <div className="flex items-center gap-4 px-4 py-2.5 border-t border-ink-800 text-[11px] text-ink-600">
+          <div className="flex items-center gap-4 px-4 py-3 border-t border-ink-800 text-[11px] text-ink-600">
             <span className="flex items-center gap-1">
               <kbd className="px-1.5 py-0.5 bg-ink-800 rounded text-ink-400">↑↓</kbd> navigate
             </span>

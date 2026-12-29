@@ -4,7 +4,7 @@ import type { Settings } from '../types';
 import { MODELS } from '../data/models';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -17,21 +17,22 @@ interface SettingsPageProps {
 export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps) {
   return (
     <div className="flex-1 overflow-y-auto grain relative">
-      <div className="max-w-2xl mx-auto px-6 py-16">
+      <div className="max-w-2xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           animate="visible"
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           variants={fadeUp}
-          className="flex items-center justify-between mb-12"
+          className="flex items-center justify-between mb-16"
         >
           <div>
-            <h1 className="serif-display text-5xl text-ink-100 mb-3">Settings</h1>
+            <h1 className="serif-display text-5xl md:text-6xl text-ink-100 mb-4">Settings</h1>
             <p className="text-ink-500 text-lg">Tune Aether to your preferences.</p>
           </div>
           <motion.button
             whileHover={{ scale: 1.05, rotate: -180 }}
             whileTap={{ scale: 0.95 }}
+            transition={{ duration: 0.4 }}
             onClick={onReset}
             className="btn-ghost flex items-center gap-2"
           >
@@ -40,15 +41,15 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
           </motion.button>
         </motion.div>
 
-        <div className="space-y-10">
+        <div className="space-y-12">
           {/* Default model */}
           <motion.section
             initial="hidden"
             animate="visible"
-            transition={{ duration: 0.4, delay: 0.1 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             variants={fadeUp}
           >
-            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Default model</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.3em] mb-4">Default model</h2>
             <div className="card p-5">
               <select
                 value={settings.model}
@@ -69,10 +70,10 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
           <motion.section
             initial="hidden"
             animate="visible"
-            transition={{ duration: 0.4, delay: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             variants={fadeUp}
           >
-            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Temperature</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.3em] mb-4">Temperature</h2>
             <div className="card p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm text-ink-300">Creativity</span>
@@ -99,10 +100,10 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
           <motion.section
             initial="hidden"
             animate="visible"
-            transition={{ duration: 0.4, delay: 0.3 }}
+            transition={{ duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
             variants={fadeUp}
           >
-            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Font size</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.3em] mb-4">Font size</h2>
             <div className="card p-5">
               <div className="flex gap-3">
                 {(['small', 'medium', 'large'] as const).map(size => (
@@ -110,8 +111,9 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
                     key={size}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
+                    transition={{ duration: 0.2 }}
                     onClick={() => onUpdate({ fontSize: size })}
-                    className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all capitalize ${
+                    className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all duration-500 capitalize ${
                       settings.fontSize === size
                         ? 'bg-copper text-ink-50 shadow-lg shadow-copper/20'
                         : 'bg-ink-800 text-ink-400 hover:bg-ink-700 hover:text-ink-200'
@@ -128,10 +130,10 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
           <motion.section
             initial="hidden"
             animate="visible"
-            transition={{ duration: 0.4, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
             variants={fadeUp}
           >
-            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Preferences</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.3em] mb-4">Preferences</h2>
             <div className="card divide-y divide-ink-800/60 overflow-hidden">
               {[
                 { key: 'streamResponses' as const, label: 'Stream responses', desc: 'Show responses as they are generated' },
@@ -145,13 +147,13 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
                   <motion.button
                     whileTap={{ scale: 0.95 }}
                     onClick={() => onUpdate({ [item.key]: !settings[item.key] })}
-                    className={`relative w-12 h-7 rounded-full transition-all duration-300 ${
+                    className={`relative w-12 h-7 rounded-full transition-all duration-500 ${
                       settings[item.key] ? 'bg-copper shadow-lg shadow-copper/25' : 'bg-ink-700'
                     }`}
                   >
                     <motion.div
                       animate={{ x: settings[item.key] ? 24 : 2 }}
-                      transition={{ type: 'spring', stiffness: 500, damping: 30 }}
+                      transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                       className="absolute top-1 w-5 h-5 rounded-full bg-white shadow-md"
                     />
                   </motion.button>

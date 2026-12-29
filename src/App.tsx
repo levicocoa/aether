@@ -1,8 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Sidebar } from './components/layout/Sidebar';
-import { Header } from './components/layout/Header';
+import { TopBar } from './components/layout/TopBar';
+import { MenuOverlay } from './components/layout/MenuOverlay';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { IntroScreen } from './components/intro/IntroScreen';
 import { ToastProvider, useToast } from './components/ui/Toast';
@@ -17,7 +17,7 @@ import { generateMockResponse } from './utils/mockAI';
 function AppContent() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [introDone, setIntroDone] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const { toast } = useToast();
@@ -37,21 +37,6 @@ function AppContent() {
   const { settings, updateSettings, resetSettings } = useSettings();
 
   const currentModel = settings.model || DEFAULT_MODEL.id;
-
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-        e.preventDefault();
-        setPaletteOpen(true);
-      }
-      if ((e.metaKey || e.ctrlKey) && e.key === 'n') {
-        e.preventDefault();
-        handleNewChat();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
 
   const handleNewChat = useCallback(() => {
     const conv = createConversation(currentModel);
@@ -80,7 +65,6 @@ function AppContent() {
     const userMsg = activeConversation.messages[msgIndex - 1];
     if (userMsg.role !== 'user') return;
 
-    // Remove the old assistant message and regenerate
     const response = generateMockResponse(userMsg.content);
     addMessage(activeId, { role: 'assistant', content: response, model: currentModel });
     toast('Response regenerated', 'info');
@@ -105,6 +89,21 @@ function AppContent() {
     toast('Settings reset', 'info');
   }, [resetSettings, toast]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+        e.preventDefault();
+        setPaletteOpen(true);
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key === 'n') {
+        e.preventDefault();
+        handleNewChat();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [handleNewChat]);
+
   const pageTitle =
     location.pathname === '/' ? undefined :
     location.pathname === '/explore' ? 'Explore models' :
@@ -125,72 +124,70 @@ function AppContent() {
         onNewChat={handleNewChat}
       />
 
-      <div className="flex h-screen bg-ink-950 overflow-hidden">
-        <Sidebar
-          isOpen={sidebarOpen}
-          onToggle={() => setSidebarOpen(!sidebarOpen)}
-          conversations={conversations}
-          activeId={activeId}
-          onSelectConversation={handleSelectConversation}
-          onNewChat={handleNewChat}
-          onDeleteConversation={handleDeleteConversation}
-          onOpenPalette={() => setPaletteOpen(true)}
+      <MenuOverlay
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        conversations={conversations}
+        activeId={activeId}
+        onSelectConversation={handleSelectConversation}
+        onNewChat={handleNewChat}
+        onDeleteConversation={handleDeleteConversation}
+        onOpenPalette={() => setPaletteOpen(true)}
+      />
+
+      <div className="flex flex-col h-screen bg-ink-950 overflow-hidden">
+        <TopBar
+          onMenuClick={() => setMenuOpen(true)}
+          currentModel={currentModel}
+          onModelChange={handleSelectModel}
+          title={pageTitle}
         />
 
-        <div className="flex-1 flex flex-col min-w-0">
-          <Header
-            onMenuClick={() => setSidebarOpen(true)}
-            currentModel={currentModel}
-            onModelChange={handleSelectModel}
-            title={pageTitle}
-          />
-
-          <AnimatePresence mode="wait">
-            <motion.main
-              key={location.pathname}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -12 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="flex-1 flex flex-col min-h-0"
-            >
-              <Routes location={location}>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/chat" element={
-                  <ChatPage
-                    conversation={activeConversation}
-                    isLoading={isLoading}
-                    onSend={handleSend}
-                    onNewChat={handleNewChat}
-                    onRegenerate={handleRegenerate}
-                  />
-                } />
-                <Route path="/chat/:id" element={
-                  <ChatPage
-                    conversation={conversations.find(c => c.id === activeId) || null}
-                    isLoading={isLoading}
-                    onSend={handleSend}
-                    onNewChat={handleNewChat}
-                    onRegenerate={handleRegenerate}
-                  />
-                } />
-                <Route path="/explore" element={
-                  <ExplorePage
-                    currentModel={currentModel}
-                    onSelectModel={handleSelectModel}
-                  />
-                } />
-                <Route path="/settings" element={
-                  <SettingsPage
-                    settings={settings}
-                    onUpdate={handleUpdateSettings}
-                    onReset={handleResetSettings}
-                  />
-                } />
-              </Routes>
-            </motion.main>
-          </AnimatePresence>
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={location.pathname}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+            className="flex-1 flex flex-col min-h-0 overflow-hidden"
+          >
+            <Routes location={location}>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/chat" element={
+                <ChatPage
+                  conversation={activeConversation}
+                  isLoading={isLoading}
+                  onSend={handleSend}
+                  onNewChat={handleNewChat}
+                  onRegenerate={handleRegenerate}
+                />
+              } />
+              <Route path="/chat/:id" element={
+                <ChatPage
+                  conversation={conversations.find(c => c.id === activeId) || null}
+                  isLoading={isLoading}
+                  onSend={handleSend}
+                  onNewChat={handleNewChat}
+                  onRegenerate={handleRegenerate}
+                />
+              } />
+              <Route path="/explore" element={
+                <ExplorePage
+                  currentModel={currentModel}
+                  onSelectModel={handleSelectModel}
+                />
+              } />
+              <Route path="/settings" element={
+                <SettingsPage
+                  settings={settings}
+                  onUpdate={handleUpdateSettings}
+                  onReset={handleResetSettings}
+                />
+              } />
+            </Routes>
+          </motion.main>
+        </AnimatePresence>
       </div>
     </>
   );

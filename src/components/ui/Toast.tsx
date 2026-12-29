@@ -42,7 +42,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     setToasts(prev => [...prev, { id, message, type }]);
     setTimeout(() => {
       setToasts(prev => prev.filter(t => t.id !== id));
-    }, 3000);
+    }, 3500);
   }, []);
 
   const dismiss = useCallback((id: string) => {
@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ toast }}>
       {children}
-      <div className="fixed bottom-6 right-6 z-[90] flex flex-col gap-2 pointer-events-none">
+      <div className="fixed bottom-8 right-8 z-[90] flex flex-col gap-2 pointer-events-none">
         <AnimatePresence mode="popLayout">
           {toasts.map(t => {
             const Icon = ICONS[t.type];
@@ -60,10 +60,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               <motion.div
                 key={t.id}
                 layout
-                initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                initial={{ opacity: 0, y: 24, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, x: 100, scale: 0.9 }}
-                transition={{ type: 'spring', stiffness: 400, damping: 30 }}
+                exit={{ opacity: 0, x: 100, scale: 0.95 }}
+                transition={{ type: 'spring', stiffness: 300, damping: 30 }}
                 className="pointer-events-auto flex items-center gap-3 px-4 py-3 bg-ink-850 border border-ink-700 rounded-2xl shadow-2xl shadow-black/50 min-w-[280px]"
               >
                 <div className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 ${COLORS[t.type]}`}>
@@ -72,7 +72,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <span className="text-sm text-ink-200 flex-1">{t.message}</span>
                 <button
                   onClick={() => dismiss(t.id)}
-                  className="p-1 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-700 transition-colors"
+                  className="p-1 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-700 transition-all duration-300"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

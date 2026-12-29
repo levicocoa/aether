@@ -31,13 +31,14 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 16 }}
+      initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       className={`group flex gap-4 ${isUser ? 'flex-row-reverse' : 'flex-row'}`}
     >
       <motion.div
         whileHover={{ scale: 1.08, rotate: 3 }}
+        transition={{ duration: 0.3 }}
         className={`w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 ${
           isUser ? 'bg-ink-700' : 'bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20'
         }`}
@@ -49,7 +50,7 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
         )}
       </motion.div>
 
-      <div className={`flex-1 max-w-2xl min-w-0 ${isUser ? 'text-right' : 'text-left'}`}>
+      <div className={`flex-1 max-w-xl min-w-0 ${isUser ? 'text-right' : 'text-left'}`}>
         <div
           className={`inline-block text-left px-5 py-4 rounded-2xl ${
             isUser
@@ -67,10 +68,10 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
             {message.timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </span>
 
-          <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
             <button
               onClick={handleCopy}
-              className="p-1.5 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-colors"
+              className="p-1.5 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-all duration-300"
               title="Copy"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-green-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -79,7 +80,7 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
               <>
                 <button
                   onClick={() => handleRate('up')}
-                  className={`p-1.5 rounded-lg transition-colors ${
+                  className={`p-1.5 rounded-lg transition-all duration-300 ${
                     rating === 'up' ? 'text-green-400 bg-green-400/10' : 'text-ink-500 hover:text-ink-300 hover:bg-ink-800'
                   }`}
                   title="Good response"
@@ -88,7 +89,7 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
                 </button>
                 <button
                   onClick={() => handleRate('down')}
-                  className={`p-1.5 rounded-lg transition-colors ${
+                  className={`p-1.5 rounded-lg transition-all duration-300 ${
                     rating === 'down' ? 'text-red-400 bg-red-400/10' : 'text-ink-500 hover:text-ink-300 hover:bg-ink-800'
                   }`}
                   title="Bad response"
@@ -98,7 +99,7 @@ export function MessageBubble({ message, onRegenerate }: MessageBubbleProps) {
                 {onRegenerate && (
                   <button
                     onClick={onRegenerate}
-                    className="p-1.5 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-colors"
+                    className="p-1.5 rounded-lg text-ink-500 hover:text-ink-300 hover:bg-ink-800 transition-all duration-300"
                     title="Regenerate"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
