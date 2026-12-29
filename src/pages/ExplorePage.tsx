@@ -1,9 +1,9 @@
 import { motion } from 'framer-motion';
-import { Check, Zap, Code2, Brain, Gauge } from 'lucide-react';
+import { Check, Zap, Code2, Brain, Gauge, ArrowRight } from 'lucide-react';
 import { MODELS } from '../data/models';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
@@ -22,21 +22,21 @@ interface ExplorePageProps {
 export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
   return (
     <div className="flex-1 overflow-y-auto">
-      <div className="max-w-4xl mx-auto px-6 py-12">
+      <div className="max-w-4xl mx-auto px-6 py-16">
         <motion.div
           initial="hidden"
           animate="visible"
           transition={{ duration: 0.5 }}
           variants={fadeUp}
-          className="mb-12"
+          className="mb-16"
         >
-          <h1 className="font-serif text-4xl text-ink-100 mb-3">Models</h1>
+          <h1 className="font-serif text-5xl text-ink-100 mb-4">Models</h1>
           <p className="text-ink-400 text-lg">
             Each Aether model is tuned for a different kind of thinking.
           </p>
         </motion.div>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           {MODELS.map((model, i) => {
             const Icon = MODEL_ICONS[model.id] || Brain;
             const isSelected = model.id === currentModel;
@@ -45,37 +45,56 @@ export function ExplorePage({ currentModel, onSelectModel }: ExplorePageProps) {
                 key={model.id}
                 initial="hidden"
                 animate="visible"
-                transition={{ duration: 0.4, delay: i * 0.08 }}
+                transition={{ duration: 0.4, delay: i * 0.1 }}
                 variants={fadeUp}
+                whileHover={{ y: -4, scale: 1.01 }}
+                whileTap={{ scale: 0.99 }}
                 onClick={() => onSelectModel(model.id)}
-                className={`w-full text-left surface surface-hover p-6 transition-all ${
-                  isSelected ? 'border-accent/40 bg-accent/5' : ''
+                className={`w-full text-left card card-hover p-6 md:p-8 transition-all ${
+                  isSelected ? 'border-accent/40 bg-accent/5 shadow-lg shadow-accent/10' : ''
                 }`}
               >
-                <div className="flex items-start gap-4">
-                  <div className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                    isSelected ? 'bg-accent/20' : 'bg-ink-800'
-                  }`}>
-                    <Icon className={`w-5 h-5 ${isSelected ? 'text-accent' : 'text-ink-400'}`} />
-                  </div>
+                <div className="flex items-start gap-5">
+                  <motion.div
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                    className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 ${
+                      isSelected
+                        ? 'bg-gradient-to-br from-accent/30 to-accent/10 shadow-lg shadow-accent/20'
+                        : 'bg-ink-800/60'
+                    }`}
+                  >
+                    <Icon className={`w-6 h-6 ${isSelected ? 'text-accent' : 'text-ink-400'}`} />
+                  </motion.div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="text-lg font-medium text-ink-100">{model.name}</h3>
+                    <div className="flex items-center gap-3 mb-2 flex-wrap">
+                      <h3 className="text-xl font-medium text-ink-100">{model.name}</h3>
                       {model.tag && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent font-medium">
+                        <span className="text-[10px] px-2.5 py-1 rounded-full bg-accent/15 text-accent font-medium">
                           {model.tag}
                         </span>
                       )}
                       {isSelected && (
-                        <span className="flex items-center gap-1 text-xs text-accent">
-                          <Check className="w-3.5 h-3.5" />
+                        <motion.span
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          className="flex items-center gap-1.5 text-xs text-accent font-medium"
+                        >
+                          <span className="w-5 h-5 rounded-full bg-accent flex items-center justify-center">
+                            <Check className="w-3 h-3 text-ink-950" />
+                          </span>
                           Active
-                        </span>
+                        </motion.span>
                       )}
                     </div>
-                    <p className="text-ink-400 text-sm leading-relaxed mb-3">{model.description}</p>
-                    <div className="text-xs text-ink-500">
-                      {model.contextWindow} context window
+                    <p className="text-ink-400 text-sm leading-relaxed mb-4">{model.description}</p>
+                    <div className="flex items-center gap-4 text-xs text-ink-500">
+                      <span>{model.contextWindow} context window</span>
+                      {isSelected && (
+                        <span className="flex items-center gap-1 text-accent">
+                          Selected <ArrowRight className="w-3 h-3" />
+                        </span>
+                      )}
                     </div>
                   </div>
                 </div>

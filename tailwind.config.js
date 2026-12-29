@@ -8,23 +8,23 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: '#0a0a0b',
-          900: '#101012',
+          950: '#09090b',
+          900: '#101013',
           850: '#161619',
-          800: '#1c1c20',
-          700: '#26262b',
-          600: '#353540',
-          500: '#4a4a55',
-          400: '#6b6b78',
-          300: '#9a9aa8',
-          200: '#c4c4ce',
-          100: '#e4e4ea',
-          50: '#f5f5f7',
+          800: '#1d1d21',
+          700: '#28282e',
+          600: '#38383f',
+          500: '#4e4e57',
+          400: '#71717a',
+          300: '#a1a1aa',
+          200: '#d4d4d8',
+          100: '#e4e4e7',
+          50: '#fafafa',
         },
         accent: {
-          DEFAULT: '#c8b8a0',
-          soft: '#d4c5b0',
-          muted: '#a89880',
+          DEFAULT: '#d4a574',
+          soft: '#e0b98a',
+          muted: '#b08d5f',
         },
       },
       fontFamily: {
@@ -32,11 +32,16 @@ export default {
         serif: ['Fraunces', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
+      borderRadius: {
+        '4xl': '2rem',
+      },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
-        'slide-up': 'slideUp 0.4s ease-out',
-        'slide-in': 'slideIn 0.3s ease-out',
+        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1)',
+        'slide-in': 'slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1)',
         'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+        'float': 'float 6s ease-in-out infinite',
+        'shimmer': 'shimmer 2s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -44,16 +49,24 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(12px)' },
+          '0%': { opacity: '0', transform: 'translateY(16px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         slideIn: {
-          '0%': { opacity: '0', transform: 'translateX(-8px)' },
+          '0%': { opacity: '0', transform: 'translateX(-12px)' },
           '100%': { opacity: '1', transform: 'translateX(0)' },
         },
         pulseSoft: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.5' },
+          '50%': { opacity: '0.4' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0px)' },
+          '50%': { transform: 'translateY(-8px)' },
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-200% 0' },
+          '100%': { backgroundPosition: '200% 0' },
         },
       },
     },
