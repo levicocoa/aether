@@ -16,7 +16,7 @@ interface SettingsPageProps {
 
 export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps) {
   return (
-    <div className="flex-1 overflow-y-auto">
+    <div className="flex-1 overflow-y-auto grain relative">
       <div className="max-w-2xl mx-auto px-6 py-16">
         <motion.div
           initial="hidden"
@@ -26,8 +26,8 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
           className="flex items-center justify-between mb-12"
         >
           <div>
-            <h1 className="font-serif text-5xl text-ink-100 mb-3">Settings</h1>
-            <p className="text-ink-400 text-lg">Tune Aether to your preferences.</p>
+            <h1 className="serif-display text-5xl text-ink-100 mb-3">Settings</h1>
+            <p className="text-ink-500 text-lg">Tune Aether to your preferences.</p>
           </div>
           <motion.button
             whileHover={{ scale: 1.05, rotate: -180 }}
@@ -48,12 +48,12 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
             transition={{ duration: 0.4, delay: 0.1 }}
             variants={fadeUp}
           >
-            <h2 className="text-xs font-medium text-ink-500 uppercase tracking-widest mb-4">Default model</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Default model</h2>
             <div className="card p-5">
               <select
                 value={settings.model}
                 onChange={e => onUpdate({ model: e.target.value })}
-                className="input-field w-full rounded-2xl"
+                className="input-field w-full"
               >
                 {MODELS.map(m => (
                   <option key={m.id} value={m.id}>{m.name}</option>
@@ -72,11 +72,11 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
             transition={{ duration: 0.4, delay: 0.2 }}
             variants={fadeUp}
           >
-            <h2 className="text-xs font-medium text-ink-500 uppercase tracking-widest mb-4">Temperature</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Temperature</h2>
             <div className="card p-5">
               <div className="flex items-center justify-between mb-4">
                 <span className="text-sm text-ink-300">Creativity</span>
-                <span className="text-sm font-mono text-accent font-medium">{settings.temperature.toFixed(1)}</span>
+                <span className="text-sm font-mono text-copper-soft font-medium">{settings.temperature.toFixed(1)}</span>
               </div>
               <input
                 type="range"
@@ -85,7 +85,7 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
                 step="0.1"
                 value={settings.temperature}
                 onChange={e => onUpdate({ temperature: parseFloat(e.target.value) })}
-                className="w-full h-2 bg-ink-800 rounded-full appearance-none cursor-pointer accent-[#d4a574]"
+                className="w-full h-1.5 bg-ink-800 rounded-full appearance-none cursor-pointer accent-[#c2410c]"
               />
               <div className="flex justify-between text-xs text-ink-600 mt-3">
                 <span>Precise</span>
@@ -102,7 +102,7 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
             transition={{ duration: 0.4, delay: 0.3 }}
             variants={fadeUp}
           >
-            <h2 className="text-xs font-medium text-ink-500 uppercase tracking-widest mb-4">Font size</h2>
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Font size</h2>
             <div className="card p-5">
               <div className="flex gap-3">
                 {(['small', 'medium', 'large'] as const).map(size => (
@@ -111,10 +111,10 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                     onClick={() => onUpdate({ fontSize: size })}
-                    className={`flex-1 py-3 rounded-2xl text-sm font-medium transition-all capitalize ${
+                    className={`flex-1 py-3 rounded-xl text-sm font-medium transition-all capitalize ${
                       settings.fontSize === size
-                        ? 'bg-accent text-ink-950 shadow-lg shadow-accent/20'
-                        : 'bg-ink-800/60 text-ink-400 hover:bg-ink-700/60 hover:text-ink-200'
+                        ? 'bg-copper text-ink-50 shadow-lg shadow-copper/20'
+                        : 'bg-ink-800 text-ink-400 hover:bg-ink-700 hover:text-ink-200'
                     }`}
                   >
                     {size}
@@ -131,8 +131,8 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
             transition={{ duration: 0.4, delay: 0.4 }}
             variants={fadeUp}
           >
-            <h2 className="text-xs font-medium text-ink-500 uppercase tracking-widest mb-4">Preferences</h2>
-            <div className="card divide-y divide-ink-800/50 overflow-hidden">
+            <h2 className="text-[10px] font-medium text-ink-600 uppercase tracking-[0.2em] mb-4">Preferences</h2>
+            <div className="card divide-y divide-ink-800/60 overflow-hidden">
               {[
                 { key: 'streamResponses' as const, label: 'Stream responses', desc: 'Show responses as they are generated' },
                 { key: 'saveHistory' as const, label: 'Save history', desc: 'Keep conversations in your browser' },
@@ -146,7 +146,7 @@ export function SettingsPage({ settings, onUpdate, onReset }: SettingsPageProps)
                     whileTap={{ scale: 0.95 }}
                     onClick={() => onUpdate({ [item.key]: !settings[item.key] })}
                     className={`relative w-12 h-7 rounded-full transition-all duration-300 ${
-                      settings[item.key] ? 'bg-accent shadow-lg shadow-accent/30' : 'bg-ink-700'
+                      settings[item.key] ? 'bg-copper shadow-lg shadow-copper/25' : 'bg-ink-700'
                     }`}
                   >
                     <motion.div

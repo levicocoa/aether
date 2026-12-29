@@ -34,7 +34,7 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
   };
 
   return (
-    <div className="p-4 md:p-6 border-t border-ink-800/30 bg-ink-950/80 backdrop-blur-xl">
+    <div className="p-4 md:p-6 border-t border-ink-800/40 bg-ink-950/90 backdrop-blur-xl">
       <div className="max-w-3xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 8 }}
@@ -49,15 +49,15 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
             placeholder={placeholder}
             rows={1}
             disabled={isLoading}
-            className="input-field w-full resize-none pr-14 py-4 text-[15px] leading-relaxed max-h-[200px] rounded-3xl"
+            className="input-field w-full resize-none pr-14 py-4 text-[15px] leading-relaxed max-h-[200px]"
             style={{ minHeight: '56px' }}
           />
           <motion.button
-            whileHover={{ scale: 1.1, rotate: 90 }}
+            whileHover={{ scale: 1.1 }}
             whileTap={{ scale: 0.9 }}
             onClick={handleSubmit}
             disabled={!value.trim() || isLoading}
-            className="absolute right-2.5 bottom-2.5 w-9 h-9 rounded-2xl bg-accent text-ink-950 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-lg shadow-accent/30"
+            className="absolute right-2.5 bottom-2.5 w-9 h-9 rounded-xl bg-copper text-ink-50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all shadow-lg shadow-copper/25 hover:bg-copper-soft"
           >
             {isLoading ? (
               <Loader2 className="w-4 h-4 animate-spin" />

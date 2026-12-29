@@ -119,6 +119,7 @@ export function useConversations() {
     deleteConversation,
     renameConversation,
     sendMessage,
+    addMessage,
   };
 }
 

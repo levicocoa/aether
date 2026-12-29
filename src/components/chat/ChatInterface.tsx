@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Sparkles, ArrowRight } from 'lucide-react';
+import { Sparkles, ArrowRight, ArrowDown } from 'lucide-react';
 import type { Message } from '../../types';
 import { MessageBubble } from './MessageBubble';
 import { MessageInput } from './MessageInput';
@@ -11,6 +11,7 @@ interface ChatInterfaceProps {
   isLoading: boolean;
   onSend: (content: string) => void;
   onStarterPrompt: (prompt: string) => void;
+  onRegenerate: (messageId: string) => void;
   hasConversation: boolean;
 }
 
@@ -19,13 +20,27 @@ export function ChatInterface({
   isLoading,
   onSend,
   onStarterPrompt,
+  onRegenerate,
   hasConversation,
 }: ChatInterfaceProps) {
   const messagesEndRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [showScrollBtn, setShowScrollBtn] = useState(false);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-  }, [messages]);
+  }, [messages, isLoading]);
+
+  const handleScroll = () => {
+    const el = containerRef.current;
+    if (!el) return;
+    const isAtBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 100;
+    setShowScrollBtn(!isAtBottom);
+  };
+
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   if (!hasConversation || messages.length === 0) {
     return (
@@ -40,16 +55,16 @@ export function ChatInterface({
             <motion.div
               initial={{ scale: 0, rotate: -180 }}
               animate={{ scale: 1, rotate: 0 }}
-              transition={{ duration: 0.6, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-              className="w-20 h-20 rounded-3xl bg-gradient-to-br from-accent/30 to-accent/10 flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-accent/20"
+              transition={{ duration: 0.7, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+              className="w-20 h-20 rounded-3xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center mx-auto mb-8 shadow-2xl shadow-copper/10"
             >
-              <Sparkles className="w-10 h-10 text-accent" />
+              <Sparkles className="w-10 h-10 text-copper-soft" />
             </motion.div>
             <motion.h2
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="font-serif text-4xl md:text-5xl text-ink-100 mb-4"
+              className="serif-display text-4xl md:text-5xl text-ink-100 mb-4"
             >
               Where shall we begin?
             </motion.h2>
@@ -57,7 +72,7 @@ export function ChatInterface({
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.4 }}
-              className="text-ink-400 mb-12 max-w-md mx-auto text-lg"
+              className="text-ink-500 mb-12 max-w-md mx-auto text-lg"
             >
               Ask a question, explore an idea, or start with one of these:
             </motion.p>
@@ -69,21 +84,21 @@ export function ChatInterface({
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 + ci * 0.1 }}
-                  whileHover={{ y: -4, scale: 1.02 }}
-                  className="card card-hover p-5 cursor-pointer"
+                  whileHover={{ y: -4 }}
+                  className="card card-interactive p-5 cursor-pointer"
                 >
-                  <div className="text-[11px] text-accent/70 uppercase tracking-widest mb-3 font-medium">
+                  <div className="text-[10px] text-copper-soft/70 uppercase tracking-[0.2em] mb-3 font-medium">
                     {category.category}
                   </div>
-                  <div className="space-y-2">
+                  <div className="space-y-1">
                     {category.prompts.slice(0, 2).map((prompt, pi) => (
                       <button
                         key={pi}
                         onClick={() => onStarterPrompt(prompt)}
-                        className="group flex items-center justify-between w-full text-left text-sm text-ink-300 hover:text-ink-100 py-2 px-3 -mx-3 rounded-xl hover:bg-ink-800/60 transition-all"
+                        className="group flex items-center justify-between w-full text-left text-sm text-ink-400 hover:text-ink-100 py-2 px-3 -mx-3 rounded-xl hover:bg-ink-800/60 transition-all"
                       >
                         <span className="truncate">{prompt}</span>
-                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0 ml-2" />
+                        <ArrowRight className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all shrink-0 ml-2 text-copper-soft" />
                       </button>
                     ))}
                   </div>
@@ -98,12 +113,24 @@ export function ChatInterface({
   }
 
   return (
-    <div className="flex-1 flex flex-col min-h-0">
-      <div className="flex-1 overflow-y-auto">
+    <div className="flex-1 flex flex-col min-h-0 relative">
+      <div
+        ref={containerRef}
+        onScroll={handleScroll}
+        className="flex-1 overflow-y-auto"
+      >
         <div className="max-w-3xl mx-auto px-4 md:px-6 py-8 space-y-8">
           <AnimatePresence mode="popLayout">
-            {messages.map(message => (
-              <MessageBubble key={message.id} message={message} />
+            {messages.map((message, i) => (
+              <MessageBubble
+                key={message.id}
+                message={message}
+                onRegenerate={
+                  message.role === 'assistant' && i > 0
+                    ? () => onRegenerate(message.id)
+                    : undefined
+                }
+              />
             ))}
           </AnimatePresence>
           <AnimatePresence>
@@ -114,15 +141,15 @@ export function ChatInterface({
                 exit={{ opacity: 0 }}
                 className="flex gap-4"
               >
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-accent/30 to-accent/10 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4.5 h-4.5 text-accent animate-pulse-soft" />
+                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4 text-copper-soft animate-pulse-soft" />
                 </div>
                 <div className="flex-1">
-                  <div className="inline-block px-5 py-4 rounded-3xl rounded-tl-lg bg-ink-900/80 border border-ink-800/50 backdrop-blur-sm">
+                  <div className="inline-block px-5 py-4 rounded-2xl rounded-tl-md bg-ink-900 border border-ink-800">
                     <div className="flex gap-2">
-                      <span className="w-2.5 h-2.5 rounded-full bg-accent/60 animate-bounce" style={{ animationDelay: '0ms' }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-accent/60 animate-bounce" style={{ animationDelay: '150ms' }} />
-                      <span className="w-2.5 h-2.5 rounded-full bg-accent/60 animate-bounce" style={{ animationDelay: '300ms' }} />
+                      <span className="w-2 h-2 rounded-full bg-copper/60 animate-bounce" style={{ animationDelay: '0ms' }} />
+                      <span className="w-2 h-2 rounded-full bg-copper/60 animate-bounce" style={{ animationDelay: '150ms' }} />
+                      <span className="w-2 h-2 rounded-full bg-copper/60 animate-bounce" style={{ animationDelay: '300ms' }} />
                     </div>
                   </div>
                 </div>
@@ -132,6 +159,21 @@ export function ChatInterface({
           <div ref={messagesEndRef} />
         </div>
       </div>
+
+      <AnimatePresence>
+        {showScrollBtn && (
+          <motion.button
+            initial={{ opacity: 0, scale: 0.8, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.8, y: 10 }}
+            onClick={scrollToBottom}
+            className="absolute bottom-24 right-6 w-10 h-10 rounded-xl bg-ink-800 border border-ink-700 text-ink-400 hover:text-ink-200 hover:bg-ink-700 flex items-center justify-center shadow-xl transition-colors z-10"
+          >
+            <ArrowDown className="w-4 h-4" />
+          </motion.button>
+        )}
+      </AnimatePresence>
+
       <MessageInput onSend={onSend} isLoading={isLoading} />
     </div>
   );

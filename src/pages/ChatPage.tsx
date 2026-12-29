@@ -1,5 +1,3 @@
-import { useEffect } from 'react';
-import { useParams } from 'react-router-dom';
 import { ChatInterface } from '../components/chat/ChatInterface';
 import type { Conversation } from '../types';
 
@@ -8,18 +6,10 @@ interface ChatPageProps {
   isLoading: boolean;
   onSend: (content: string) => void;
   onNewChat: () => void;
+  onRegenerate: (messageId: string) => void;
 }
 
-export function ChatPage({ conversation, isLoading, onSend, onNewChat }: ChatPageProps) {
-  const { id } = useParams();
-
-  useEffect(() => {
-    if (!conversation && id) {
-      // Conversation not found, go to fresh chat
-      onNewChat();
-    }
-  }, [conversation, id, onNewChat]);
-
+export function ChatPage({ conversation, isLoading, onSend, onRegenerate }: ChatPageProps) {
   const handleStarterPrompt = (prompt: string) => {
     onSend(prompt);
   };
@@ -30,6 +20,7 @@ export function ChatPage({ conversation, isLoading, onSend, onNewChat }: ChatPag
       isLoading={isLoading}
       onSend={onSend}
       onStarterPrompt={handleStarterPrompt}
+      onRegenerate={onRegenerate}
       hasConversation={!!conversation}
     />
   );
