@@ -27,6 +27,11 @@ export default {
           muted: '#9a3412',
           glow: '#fb923c',
         },
+        gold: {
+          DEFAULT: '#d4a574',
+          soft: '#e8c49a',
+          muted: '#b08d5f',
+        },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
@@ -42,6 +47,8 @@ export default {
         'slide-up': 'slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
         'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
         'float': 'float 10s ease-in-out infinite',
+        'spin-slow': 'spin 20s linear infinite',
+        'spin-reverse': 'spinReverse 15s linear infinite',
       },
       keyframes: {
         fadeIn: {
@@ -59,6 +66,10 @@ export default {
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-16px)' },
+        },
+        spinReverse: {
+          '0%': { transform: 'rotate(360deg)' },
+          '100%': { transform: 'rotate(0deg)' },
         },
       },
     },

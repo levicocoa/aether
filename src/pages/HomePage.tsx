@@ -70,7 +70,7 @@ export function HomePage() {
                 animate={{ rotate: [0, 180, 360] }}
                 transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
               >
-                <Sparkles className="w-3.5 h-3.5 text-copper-soft" />
+                <Sparkles className="w-3.5 h-3.5 text-gold" />
               </motion.span>
               Introducing Aether 1
             </motion.div>
@@ -82,7 +82,7 @@ export function HomePage() {
             >
               Thoughtful conversation,
               <br />
-              <span className="text-copper-soft italic">beautifully simple.</span>
+              <span className="text-gradient-copper italic">beautifully simple.</span>
             </motion.h1>
 
             <motion.p
@@ -132,7 +132,7 @@ export function HomePage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1, duration: 0.6 }}
               >
-                <div className="text-3xl md:text-4xl font-serif text-copper-soft mb-2">{stat.value}</div>
+                <div className="text-3xl md:text-4xl font-serif text-gradient-gold mb-2">{stat.value}</div>
                 <div className="text-sm text-ink-500">{stat.label}</div>
               </motion.div>
             ))}
@@ -162,7 +162,7 @@ export function HomePage() {
             transition={{ delay: 0.4, duration: 0.8 }}
             className="mt-10"
           >
-            <div className="w-12 h-px bg-copper/40 mx-auto mb-5" />
+            <div className="w-12 h-px bg-gradient-to-r from-transparent via-copper to-transparent mx-auto mb-5" />
             <span className="text-xs text-ink-600 uppercase tracking-[0.4em]">The Aether philosophy</span>
           </motion.div>
         </div>
@@ -179,7 +179,7 @@ export function HomePage() {
           className="text-center mb-20"
         >
           <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Designed for focus
+            Designed for <span className="text-gradient-copper italic">focus</span>
           </h2>
           <p className="text-ink-500 max-w-lg mx-auto text-lg">
             Every detail considered. Every interaction intentional.
@@ -226,14 +226,14 @@ export function HomePage() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -6 }}
-              className="card card-interactive p-8"
+              className="card-gradient-border card-interactive p-8"
             >
               <motion.div
                 whileHover={{ rotate: 360 }}
                 transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-copper/20 to-copper/5 border border-copper/10 flex items-center justify-center mb-6"
+                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-copper/20 to-gold/10 border border-copper/20 flex items-center justify-center mb-6"
               >
-                <feature.icon className="w-6 h-6 text-copper-soft" />
+                <feature.icon className="w-6 h-6 text-gold" />
               </motion.div>
               <h3 className="text-xl font-medium text-ink-100 mb-3">{feature.title}</h3>
               <p className="text-ink-500 leading-relaxed">{feature.description}</p>
@@ -254,7 +254,7 @@ export function HomePage() {
             className="text-center mb-16"
           >
             <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-              How it works
+              How it <span className="text-gradient-gold italic">works</span>
             </h2>
             <p className="text-ink-500 max-w-lg mx-auto text-lg">
               Three steps. That&rsquo;s it.
@@ -275,7 +275,7 @@ export function HomePage() {
                 transition={{ delay: i * 0.15, duration: 0.7 }}
                 className="text-center"
               >
-                <div className="serif-display text-6xl text-copper/20 mb-4">{item.step}</div>
+                <div className="serif-display text-6xl text-gradient-copper mb-4">{item.step}</div>
                 <h3 className="text-xl font-medium text-ink-100 mb-3">{item.title}</h3>
                 <p className="text-ink-500 leading-relaxed">{item.description}</p>
               </motion.div>
@@ -295,7 +295,7 @@ export function HomePage() {
           className="text-center mb-16"
         >
           <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Loved by thinkers
+            Loved by <span className="text-gradient-copper italic">thinkers</span>
           </h2>
           <p className="text-ink-500 max-w-lg mx-auto text-lg">
             Don&rsquo;t just take our word for it.
@@ -310,9 +310,9 @@ export function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.15, duration: 0.7 }}
-              className="card p-6"
+              className="card-gradient-border p-6"
             >
-              <Quote className="w-6 h-6 text-copper/40 mb-4" />
+              <Quote className="w-6 h-6 text-gold/60 mb-4" />
               <p className="text-ink-300 italic leading-relaxed mb-6">&ldquo;{t.quote}&rdquo;</p>
               <div>
                 <div className="text-sm font-medium text-ink-200">{t.author}</div>
@@ -330,14 +330,14 @@ export function HomePage() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="card p-8 md:p-14 relative overflow-hidden"
+          className="card-gradient-border p-8 md:p-14 relative overflow-hidden"
         >
           <Backdrop variant="glow" />
           <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
             <div className="max-w-md">
               <div className="flex items-center gap-2 mb-4">
-                <Layers className="w-4 h-4 text-copper-soft" />
-                <span className="text-xs text-copper-soft font-medium uppercase tracking-[0.3em]">Model lineup</span>
+                <Layers className="w-4 h-4 text-gold" />
+                <span className="text-xs text-gold font-medium uppercase tracking-[0.3em]">Model lineup</span>
               </div>
               <h2 className="serif-display text-3xl md:text-4xl text-ink-100 mb-4">
                 Right model for every task
@@ -379,7 +379,7 @@ export function HomePage() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="card p-6"
+              className="card-gradient-border p-6"
             >
               <h3 className="text-lg font-medium text-ink-100 mb-2">{faq.q}</h3>
               <p className="text-ink-500 leading-relaxed">{faq.a}</p>
@@ -401,12 +401,12 @@ export function HomePage() {
             <motion.div
               animate={{ y: [0, -12, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-16 h-16 rounded-3xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center mx-auto mb-10"
+              className="w-16 h-16 rounded-3xl bg-gradient-to-br from-copper/30 to-gold/20 border border-copper/30 flex items-center justify-center mx-auto mb-10"
             >
-              <Sparkles className="w-8 h-8 text-copper-soft" />
+              <Sparkles className="w-8 h-8 text-gold" />
             </motion.div>
             <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-              Begin your next conversation
+              Begin your next <span className="text-gradient-copper italic">conversation</span>
             </h2>
             <p className="text-ink-500 mb-12 max-w-md mx-auto text-lg">
               No sign-up required. Just open a chat and start thinking.
@@ -425,8 +425,8 @@ export function HomePage() {
       <footer className="border-t border-ink-800/40 py-12">
         <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-copper/30 to-copper/10 border border-copper/20 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-copper-soft" />
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-copper/30 to-gold/20 border border-copper/20 flex items-center justify-center">
+              <Sparkles className="w-4 h-4 text-gold" />
             </div>
             <span className="serif-display text-lg text-ink-300">Aether</span>
           </div>
