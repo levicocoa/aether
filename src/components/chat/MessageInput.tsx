@@ -8,7 +8,7 @@ interface MessageInputProps {
   placeholder?: string;
 }
 
-export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ€¦' }: MessageInputProps) {
+export function MessageInput({ onSend, isLoading, placeholder = 'type a message...' }: MessageInputProps) {
   const [value, setValue] = useState('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -34,14 +34,16 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
   };
 
   return (
-    <div className="p-6 md:p-8 border-t border-ink-800/40 bg-ink-950/90 backdrop-blur-xl">
+    <div className="p-4 md:p-6 border-t border-ink-800/60 bg-ink-950">
       <div className="max-w-2xl mx-auto">
         <motion.div
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
           className="relative"
         >
+          <div className="absolute left-4 top-1/2 -translate-y-1/2 font-mono text-amber text-sm pointer-events-none">
+            &gt;
+          </div>
           <textarea
             ref={textareaRef}
             value={value}
@@ -50,34 +52,28 @@ export function MessageInput({ onSend, isLoading, placeholder = 'Message Aetherâ
             placeholder={placeholder}
             rows={1}
             disabled={isLoading}
-            className="input-field w-full resize-none pr-14 py-4 text-[15px] leading-relaxed max-h-[200px]"
-            style={{ minHeight: '56px' }}
+            className="input-field w-full resize-none pl-10 pr-12 py-3 text-sm leading-relaxed max-h-[200px] font-mono"
+            style={{ minHeight: '48px' }}
           />
           <motion.button
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ duration: 0.2 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             onClick={handleSubmit}
             disabled={!value.trim() || isLoading}
-            className="absolute right-2.5 bottom-2.5 w-9 h-9 rounded-xl bg-copper text-ink-50 flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 shadow-lg shadow-copper/25 hover:bg-copper-soft"
+            className="absolute right-2 bottom-2 w-7 h-7 rounded-lg bg-amber text-black flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed transition-all"
           >
             {isLoading ? (
-              <Loader2 className="w-4 h-4 animate-spin" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
-              <ArrowUp className="w-4 h-4" />
+              <ArrowUp className="w-3.5 h-3.5" />
             )}
           </motion.button>
         </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5, duration: 0.5 }}
-          className="text-center mt-4"
-        >
-          <span className="text-xs text-ink-600">
-            Aether can make mistakes. Consider checking important information.
+        <div className="text-center mt-2">
+          <span className="font-mono text-xs text-ink-600">
+            // aether can make mistakes. verify important info.
           </span>
-        </motion.div>
+        </div>
       </div>
     </div>
   );

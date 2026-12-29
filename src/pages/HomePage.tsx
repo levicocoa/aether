@@ -1,113 +1,80 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles, MessageSquare, Compass, Shield, Zap, Layers, PenTool, Search, Bot, Quote } from 'lucide-react';
-import { Backdrop } from '../components/ui/Backdrop';
+import { ArrowRight, MessageSquare, Shield, Zap, Code2, Search, PenTool } from 'lucide-react';
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0 },
 };
 
-const stagger = {
-  visible: { transition: { staggerChildren: 0.15 } },
-};
-
 const TESTIMONIALS = [
-  {
-    quote: 'Finally, an AI that doesn\'t feel like a slot machine. Aether just gets out of the way and lets me think.',
-    author: 'Sarah K.',
-    role: 'Product Designer',
-  },
-  {
-    quote: 'The calmest interface I\'ve used. It\'s like having a thoughtful colleague, not a vending machine.',
-    author: 'Marcus T.',
-    role: 'Engineer',
-  },
-  {
-    quote: 'I\'ve tried everything. Aether is the first one that actually respects my attention.',
-    author: 'Elena R.',
-    role: 'Writer',
-  },
+  { quote: 'Finally, an AI that doesn\'t feel like a slot machine.', author: 'sarah_k', role: 'product designer' },
+  { quote: 'The calmest interface I\'ve used. Like a thoughtful colleague.', author: 'marcus_t', role: 'engineer' },
+  { quote: 'Aether is the first one that actually respects my attention.', author: 'elena_r', role: 'writer' },
 ];
 
 const FAQS = [
-  {
-    q: 'Is Aether free to use?',
-    a: 'Yes. Aether is completely free during our beta. No credit card, no sign-up required.',
-  },
-  {
-    q: 'What makes Aether different?',
-    a: 'We designed Aether around calm, intentional interaction. No dark patterns, no engagement hooks. Just you and your thoughts.',
-  },
-  {
-    q: 'How private is my data?',
-    a: 'Your conversations stay in your browser. We don\'t track, we don\'t sell, we don\'t train on your data.',
-  },
-  {
-    q: 'Which models are available?',
-    a: 'Four specialized models: Aether 1 (balanced), Aether 1 Pro (deep reasoning), Aether Mini (fast), and Aether Codec (coding).',
-  },
+  { q: 'is aether free?', a: 'yes. completely free during beta. no credit card, no sign-up.' },
+  { q: 'what makes it different?', a: 'calm, intentional interaction. no dark patterns. just you and your thoughts.' },
+  { q: 'how private is my data?', a: 'conversations stay in your browser. no tracking, no selling, no training.' },
+  { q: 'which models?', a: 'four: aether-1 (balanced), aether-1-pro (reasoning), aether-mini (fast), aether-codec (coding).' },
 ];
 
 export function HomePage() {
   return (
-    <div className="flex-1 overflow-y-auto grain relative">
+    <div className="flex-1 overflow-y-auto scanlines relative">
       {/* Hero */}
       <section className="relative overflow-hidden">
-        <Backdrop variant="hero" />
-        <div className="relative max-w-6xl mx-auto px-6 py-32 md:py-48 text-center">
+        <div className="absolute inset-0 bg-gradient-to-b from-ink-900/40 to-ink-950" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-amber/[0.03] rounded-full blur-[100px]" />
+        <div className="relative max-w-5xl mx-auto px-6 py-24 md:py-32 text-center">
           <motion.div
             initial="hidden"
             animate="visible"
-            variants={stagger}
+            transition={{ staggerChildren: 0.1 }}
           >
             <motion.div
               variants={fadeUp}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-ink-900/80 border border-ink-800 text-sm text-ink-400 mb-12"
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded border border-amber/20 bg-amber/5 text-amber text-xs font-mono mb-8"
             >
-              <motion.span
-                animate={{ rotate: [0, 180, 360] }}
-                transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
-              >
-                <Sparkles className="w-3.5 h-3.5 text-gold" />
-              </motion.span>
-              Introducing Aether 1
+              <span className="w-1.5 h-1.5 rounded-full bg-amber animate-pulse-soft" />
+              [ v1.0 — now available ]
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="serif-display text-5xl md:text-7xl lg:text-8xl text-ink-50 mb-10 leading-[1.05]"
+              transition={{ duration: 0.6 }}
+              className="font-mono text-4xl md:text-6xl lg:text-7xl text-ink-50 mb-6 leading-tight"
             >
-              Thoughtful conversation,
+              <span className="text-amber">&gt;</span> thoughtful conversation
               <br />
-              <span className="text-gradient-copper italic">beautifully simple.</span>
+              <span className="text-ink-400"><span className="text-amber">&gt;</span> beautifully simple<span className="animate-blink">_</span></span>
             </motion.h1>
 
             <motion.p
               variants={fadeUp}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-lg md:text-xl text-ink-400 max-w-2xl mx-auto mb-14 leading-relaxed"
+              transition={{ duration: 0.5 }}
+              className="text-ink-400 max-w-xl mx-auto mb-10 font-mono text-sm leading-relaxed"
             >
-              Aether is a calm, considered space for AI conversation.
-              No noise, no distractions — just you and your thoughts.
+              a calm, considered space for ai conversation.<br />
+              no noise. no distractions. just you and your thoughts.
             </motion.p>
 
             <motion.div
               variants={fadeUp}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
+              transition={{ duration: 0.5 }}
+              className="flex flex-col sm:flex-row items-center justify-center gap-3"
             >
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
-                <Link to="/chat" className="btn-primary flex items-center gap-2 px-8 py-4 text-base">
-                  Start a conversation
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Link to="/chat" className="btn-primary flex items-center gap-2">
+                  <span>$</span> start conversation
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </motion.div>
-              <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
-                <Link to="/explore" className="btn-secondary px-8 py-4 text-base">
-                  Explore models
+              <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+                <Link to="/explore" className="btn-secondary">
+                  ls ./models
                 </Link>
               </motion.div>
             </motion.div>
@@ -115,25 +82,25 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* Stats bar */}
-      <section className="border-y border-ink-800/40 bg-ink-900/30">
-        <div className="max-w-6xl mx-auto px-6 py-10">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+      {/* Stats */}
+      <section className="border-y border-ink-800/60 bg-ink-900/20">
+        <div className="max-w-5xl mx-auto px-6 py-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 font-mono text-center">
             {[
-              { value: '4', label: 'Specialized models' },
-              { value: '128K', label: 'Context window' },
-              { value: '0', label: 'Tracking pixels' },
-              { value: '∞', label: 'Conversations' },
+              { value: '04', label: 'models' },
+              { value: '128k', label: 'context' },
+              { value: '00', label: 'trackers' },
+              { value: '∞', label: 'chats' },
             ].map((stat, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0 }}
+                whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.1, duration: 0.6 }}
+                transition={{ delay: i * 0.1 }}
               >
-                <div className="text-3xl md:text-4xl font-serif text-gradient-gold mb-2">{stat.value}</div>
-                <div className="text-sm text-ink-500">{stat.label}</div>
+                <div className="text-2xl text-amber mb-1">{stat.value}</div>
+                <div className="text-xs text-ink-500">.{stat.label}</div>
               </motion.div>
             ))}
           </div>
@@ -141,143 +108,101 @@ export function HomePage() {
       </section>
 
       {/* Manifesto */}
-      <section className="relative py-24">
-        <Backdrop variant="glow" />
-        <div className="relative max-w-4xl mx-auto px-6 text-center">
-          <motion.blockquote
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="serif-display text-2xl md:text-3xl text-ink-300 italic leading-relaxed"
-          >
-            &ldquo;The best interfaces don&rsquo;t ask for attention.
-            <br />
-            They earn it by getting out of the way.&rdquo;
-          </motion.blockquote>
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-10"
-          >
-            <div className="w-12 h-px bg-gradient-to-r from-transparent via-copper to-transparent mx-auto mb-5" />
-            <span className="text-xs text-ink-600 uppercase tracking-[0.4em]">The Aether philosophy</span>
-          </motion.div>
-        </div>
+      <section className="max-w-3xl mx-auto px-6 py-20 text-center">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="font-mono"
+        >
+          <div className="text-amber/40 text-2xl mb-4">//</div>
+          <p className="text-ink-300 italic leading-relaxed mb-6">
+            the best interfaces don&apos;t ask for attention.<br />
+            they earn it by getting out of the way.
+          </p>
+          <div className="text-xs text-ink-600">— the aether philosophy</div>
+        </motion.div>
       </section>
 
       {/* Features */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
+      <section className="max-w-5xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          viewport={{ once: true }}
           variants={fadeUp}
-          className="text-center mb-20"
+          className="mb-12"
         >
-          <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Designed for <span className="text-gradient-copper italic">focus</span>
+          <div className="label mb-2">// features</div>
+          <h2 className="font-mono text-2xl md:text-3xl text-ink-100">
+            <span className="text-amber">&gt;</span> designed for focus
           </h2>
-          <p className="text-ink-500 max-w-lg mx-auto text-lg">
-            Every detail considered. Every interaction intentional.
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 gap-4">
           {[
-            {
-              icon: MessageSquare,
-              title: 'Conversations that flow',
-              description: 'Natural, context-aware dialogue that feels less like querying a machine and more like talking with a thoughtful colleague.',
-            },
-            {
-              icon: Shield,
-              title: 'Private by design',
-              description: 'Your conversations stay yours. We believe in privacy that\'s felt, not just promised.',
-            },
-            {
-              icon: Zap,
-              title: 'Fast when it matters',
-              description: 'From quick answers to deep reasoning, Aether adapts to the pace you need.',
-            },
-            {
-              icon: PenTool,
-              title: 'Writing assistance',
-              description: 'Draft, edit, and refine your words with an AI that understands tone and intent.',
-            },
-            {
-              icon: Search,
-              title: 'Deep research',
-              description: 'Explore complex topics with models trained to think critically and cite sources.',
-            },
-            {
-              icon: Bot,
-              title: 'Code companion',
-              description: 'A dedicated coding model that understands your stack and helps you ship faster.',
-            },
+            { icon: MessageSquare, cmd: 'chat', desc: 'natural, context-aware dialogue. like talking with a thoughtful colleague.' },
+            { icon: Shield, cmd: 'privacy', desc: 'your conversations stay yours. privacy that\'s felt, not promised.' },
+            { icon: Zap, cmd: 'speed', desc: 'from quick answers to deep reasoning. adapts to your pace.' },
+            { icon: Code2, cmd: 'code', desc: 'a dedicated coding model that understands your stack.' },
+            { icon: PenTool, cmd: 'write', desc: 'draft, edit, refine. an ai that understands tone and intent.' },
+            { icon: Search, cmd: 'research', desc: 'explore complex topics with models trained to think critically.' },
           ].map((feature, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.7, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              whileHover={{ y: -6 }}
-              className="card-gradient-border card-interactive p-8"
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              whileHover={{ y: -2 }}
+              className="card card-interactive p-5"
             >
-              <motion.div
-                whileHover={{ rotate: 360 }}
-                transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-                className="w-14 h-14 rounded-2xl bg-gradient-to-br from-copper/20 to-gold/10 border border-copper/20 flex items-center justify-center mb-6"
-              >
-                <feature.icon className="w-6 h-6 text-gold" />
-              </motion.div>
-              <h3 className="text-xl font-medium text-ink-100 mb-3">{feature.title}</h3>
-              <p className="text-ink-500 leading-relaxed">{feature.description}</p>
+              <div className="flex items-center gap-3 mb-3">
+                <feature.icon className="w-4 h-4 text-amber" />
+                <span className="font-mono text-amber text-sm">$ ./{feature.cmd}</span>
+              </div>
+              <p className="text-ink-400 text-sm font-mono leading-relaxed">{feature.desc}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* How it works */}
-      <section className="border-y border-ink-800/40 bg-ink-900/20 py-24">
-        <div className="max-w-6xl mx-auto px-6">
+      <section className="border-y border-ink-800/60 bg-ink-900/20 py-20">
+        <div className="max-w-5xl mx-auto px-6">
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
-            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
             variants={fadeUp}
-            className="text-center mb-16"
+            className="mb-12"
           >
-            <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-              How it <span className="text-gradient-gold italic">works</span>
+            <div className="label mb-2">// how_it_works</div>
+            <h2 className="font-mono text-2xl md:text-3xl text-ink-100">
+              <span className="text-amber">&gt;</span> three steps
             </h2>
-            <p className="text-ink-500 max-w-lg mx-auto text-lg">
-              Three steps. That&rsquo;s it.
-            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="space-y-4 font-mono">
             {[
-              { step: '01', title: 'Open a chat', description: 'No sign-up. No friction. Just click and start typing.' },
-              { step: '02', title: 'Pick your model', description: 'Choose from four specialized models tuned for different tasks.' },
-              { step: '03', title: 'Start thinking', description: 'Ask questions, explore ideas, or just think out loud.' },
+              { num: '01', cmd: 'open ./chat', desc: 'no sign-up. no friction. just type.' },
+              { num: '02', cmd: 'select --model', desc: 'choose from four specialized models.' },
+              { num: '03', cmd: 'think()', desc: 'ask questions, explore ideas, think out loud.' },
             ].map((item, i) => (
               <motion.div
                 key={i}
-                initial={{ opacity: 0, y: 32 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.15, duration: 0.7 }}
-                className="text-center"
+                transition={{ delay: i * 0.1, duration: 0.4 }}
+                className="flex items-start gap-4 p-4 rounded-lg hover:bg-ink-900/40 transition-colors"
               >
-                <div className="serif-display text-6xl text-gradient-copper mb-4">{item.step}</div>
-                <h3 className="text-xl font-medium text-ink-100 mb-3">{item.title}</h3>
-                <p className="text-ink-500 leading-relaxed">{item.description}</p>
+                <span className="text-amber/40 text-sm">{item.num}</span>
+                <div>
+                  <div className="text-amber text-sm mb-1">{item.cmd}</div>
+                  <div className="text-ink-500 text-sm">{item.desc}</div>
+                </div>
               </motion.div>
             ))}
           </div>
@@ -285,135 +210,94 @@ export function HomePage() {
       </section>
 
       {/* Testimonials */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
+      <section className="max-w-5xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
           variants={fadeUp}
-          className="text-center mb-16"
+          className="mb-12"
         >
-          <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Loved by <span className="text-gradient-copper italic">thinkers</span>
+          <div className="label mb-2">// reviews</div>
+          <h2 className="font-mono text-2xl md:text-3xl text-ink-100">
+            <span className="text-amber">&gt;</span> what people say
           </h2>
-          <p className="text-ink-500 max-w-lg mx-auto text-lg">
-            Don&rsquo;t just take our word for it.
-          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-3 gap-4">
           {TESTIMONIALS.map((t, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 32 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.15, duration: 0.7 }}
-              className="card-gradient-border p-6"
+              transition={{ delay: i * 0.1, duration: 0.4 }}
+              className="card p-5"
             >
-              <Quote className="w-6 h-6 text-gold/60 mb-4" />
-              <p className="text-ink-300 italic leading-relaxed mb-6">&ldquo;{t.quote}&rdquo;</p>
-              <div>
-                <div className="text-sm font-medium text-ink-200">{t.author}</div>
-                <div className="text-xs text-ink-600">{t.role}</div>
+              <div className="font-mono text-amber/40 text-lg mb-3">&quot;</div>
+              <p className="text-ink-300 text-sm font-mono leading-relaxed mb-4">{t.quote}</p>
+              <div className="font-mono">
+                <div className="text-amber text-xs">@{t.author}</div>
+                <div className="text-ink-600 text-xs">{t.role}</div>
               </div>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Models preview */}
-      <section className="max-w-6xl mx-auto px-6 py-24">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="card-gradient-border p-8 md:p-14 relative overflow-hidden"
-        >
-          <Backdrop variant="glow" />
-          <div className="relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-            <div className="max-w-md">
-              <div className="flex items-center gap-2 mb-4">
-                <Layers className="w-4 h-4 text-gold" />
-                <span className="text-xs text-gold font-medium uppercase tracking-[0.3em]">Model lineup</span>
-              </div>
-              <h2 className="serif-display text-3xl md:text-4xl text-ink-100 mb-4">
-                Right model for every task
-              </h2>
-              <p className="text-ink-500 leading-relaxed">
-                From quick answers to complex reasoning, choose the Aether model that fits your needs.
-              </p>
-            </div>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }}>
-              <Link to="/explore" className="btn-secondary flex items-center gap-2 shrink-0 px-6 py-3">
-                <Compass className="w-4 h-4" />
-                View all models
-              </Link>
-            </motion.div>
-          </div>
-        </motion.div>
-      </section>
-
       {/* FAQ */}
-      <section className="max-w-3xl mx-auto px-6 py-24">
+      <section className="max-w-3xl mx-auto px-6 py-20">
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
           variants={fadeUp}
-          className="text-center mb-16"
+          className="mb-12"
         >
-          <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-            Questions?
+          <div className="label mb-2">// faq</div>
+          <h2 className="font-mono text-2xl md:text-3xl text-ink-100">
+            <span className="text-amber">&gt;</span> questions
           </h2>
         </motion.div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {FAQS.map((faq, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.1, duration: 0.6 }}
-              className="card-gradient-border p-6"
+              transition={{ delay: i * 0.08, duration: 0.4 }}
+              className="card p-5"
             >
-              <h3 className="text-lg font-medium text-ink-100 mb-2">{faq.q}</h3>
-              <p className="text-ink-500 leading-relaxed">{faq.a}</p>
+              <div className="font-mono text-amber text-sm mb-2">Q: {faq.q}</div>
+              <div className="font-mono text-ink-400 text-sm">A: {faq.a}</div>
             </motion.div>
           ))}
         </div>
       </section>
 
       {/* CTA */}
-      <section className="relative py-24 overflow-hidden">
-        <Backdrop variant="glow" />
-        <div className="relative max-w-6xl mx-auto px-6 text-center">
+      <section className="relative py-20 overflow-hidden">
+        <div className="absolute inset-0 bg-amber/[0.02]" />
+        <div className="relative max-w-5xl mx-auto px-6 text-center">
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.6 }}
+            className="font-mono"
           >
-            <motion.div
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              className="w-16 h-16 rounded-3xl bg-gradient-to-br from-copper/30 to-gold/20 border border-copper/30 flex items-center justify-center mx-auto mb-10"
-            >
-              <Sparkles className="w-8 h-8 text-gold" />
-            </motion.div>
-            <h2 className="serif-display text-4xl md:text-5xl text-ink-100 mb-6">
-              Begin your next <span className="text-gradient-copper italic">conversation</span>
+            <div className="text-amber text-4xl mb-6">$</div>
+            <h2 className="text-2xl md:text-4xl text-ink-100 mb-4">
+              ready when you are<span className="animate-blink">_</span>
             </h2>
-            <p className="text-ink-500 mb-12 max-w-md mx-auto text-lg">
-              No sign-up required. Just open a chat and start thinking.
+            <p className="text-ink-500 mb-8 text-sm">
+              no sign-up required. just open a chat.
             </p>
-            <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} transition={{ duration: 0.2 }} className="inline-block">
-              <Link to="/chat" className="btn-primary inline-flex items-center gap-2 px-10 py-4 text-base">
-                Open Aether
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="inline-block">
+              <Link to="/chat" className="btn-primary inline-flex items-center gap-2">
+                <span>$</span> open aether
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </motion.div>
@@ -422,15 +306,14 @@ export function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-ink-800/40 py-12">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-copper/30 to-gold/20 border border-copper/20 flex items-center justify-center">
-              <Sparkles className="w-4 h-4 text-gold" />
-            </div>
-            <span className="serif-display text-lg text-ink-300">Aether</span>
+      <footer className="border-t border-ink-800/60 py-8">
+        <div className="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs">
+          <div className="flex items-center gap-2">
+            <span className="text-amber">$</span>
+            <span className="text-ink-300">aether</span>
+            <span className="text-ink-600">v1.0.0</span>
           </div>
-          <p className="text-sm text-ink-600">© 2025 Aether. Thoughtfully made.</p>
+          <div className="text-ink-600">© 2025 — built with care</div>
         </div>
       </footer>
     </div>

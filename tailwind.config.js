@@ -8,29 +8,24 @@ export default {
     extend: {
       colors: {
         ink: {
-          950: '#0a0908',
-          900: '#141210',
-          850: '#1a1714',
-          800: '#201d1a',
-          700: '#2d2926',
-          600: '#3d3835',
-          500: '#57514c',
-          400: '#78716c',
-          300: '#a8a29e',
-          200: '#d6d3d1',
-          100: '#e7e5e4',
-          50: '#fafaf9',
+          950: '#050505',
+          900: '#0a0a0a',
+          850: '#0f0f0f',
+          800: '#141414',
+          700: '#1c1c1c',
+          600: '#262626',
+          500: '#404040',
+          400: '#737373',
+          300: '#a3a3a3',
+          200: '#d4d4d4',
+          100: '#e5e5e5',
+          50: '#fafafa',
         },
-        copper: {
-          DEFAULT: '#c2410c',
-          soft: '#ea580c',
-          muted: '#9a3412',
-          glow: '#fb923c',
-        },
-        gold: {
-          DEFAULT: '#d4a574',
-          soft: '#e8c49a',
-          muted: '#b08d5f',
+        amber: {
+          DEFAULT: '#ffb000',
+          soft: '#ffc940',
+          muted: '#cc8f00',
+          dim: '#996600',
         },
       },
       fontFamily: {
@@ -38,17 +33,12 @@ export default {
         serif: ['Fraunces', 'Georgia', 'serif'],
         mono: ['JetBrains Mono', 'monospace'],
       },
-      transitionDuration: {
-        'slow': '700ms',
-        'slower': '1000ms',
-      },
       animation: {
-        'fade-in': 'fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1)',
-        'slide-up': 'slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1)',
-        'pulse-soft': 'pulseSoft 3s ease-in-out infinite',
-        'float': 'float 10s ease-in-out infinite',
-        'spin-slow': 'spin 20s linear infinite',
-        'spin-reverse': 'spinReverse 15s linear infinite',
+        'fade-in': 'fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)',
+        'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+        'pulse-soft': 'pulseSoft 2s ease-in-out infinite',
+        'blink': 'blink 1s step-end infinite',
+        'float': 'float 8s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -56,20 +46,20 @@ export default {
           '100%': { opacity: '1' },
         },
         slideUp: {
-          '0%': { opacity: '0', transform: 'translateY(32px)' },
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         pulseSoft: {
           '0%, 100%': { opacity: '1' },
-          '50%': { opacity: '0.3' },
+          '50%': { opacity: '0.4' },
+        },
+        blink: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0' },
         },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-16px)' },
-        },
-        spinReverse: {
-          '0%': { transform: 'rotate(360deg)' },
-          '100%': { transform: 'rotate(0deg)' },
+          '50%': { transform: 'translateY(-8px)' },
         },
       },
     },

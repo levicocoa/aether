@@ -1,5 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Sparkles, MessageSquare, Compass, Settings, Plus, Search } from 'lucide-react';
+import { X, MessageSquare, Plus, Search } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 interface MenuOverlayProps {
@@ -14,10 +14,10 @@ interface MenuOverlayProps {
 }
 
 const navItems = [
-  { path: '/', label: 'Home', icon: Sparkles, number: '01' },
-  { path: '/chat', label: 'Chat', icon: MessageSquare, number: '02' },
-  { path: '/explore', label: 'Explore', icon: Compass, number: '03' },
-  { path: '/settings', label: 'Settings', icon: Settings, number: '04' },
+  { path: '/', label: 'home', cmd: 'cd ~' },
+  { path: '/chat', label: 'chat', cmd: 'cd ./chat' },
+  { path: '/explore', label: 'models', cmd: 'ls ./models' },
+  { path: '/settings', label: 'settings', cmd: 'vi ./config' },
 ];
 
 export function MenuOverlay({
@@ -40,106 +40,101 @@ export function MenuOverlay({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.4 }}
-            className="fixed inset-0 bg-black/70 backdrop-blur-md z-40"
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 bg-black/80 backdrop-blur-sm z-40"
             onClick={onClose}
           />
           <motion.div
-            initial={{ opacity: 0, y: -40 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -40 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed inset-0 z-50 flex flex-col bg-ink-950 overflow-y-auto"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="fixed inset-0 z-50 bg-ink-950 overflow-y-auto scanlines"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 md:px-12 h-20 shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-copper/40 to-copper/10 border border-copper/20 flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-copper-soft" />
-                </div>
-                <span className="serif-display text-2xl text-ink-100">Aether</span>
+            <div className="flex items-center justify-between px-4 md:px-6 h-14 border-b border-ink-800/60">
+              <div className="flex items-center gap-2">
+                <span className="font-mono text-amber text-lg">$</span>
+                <span className="font-mono text-ink-100">aether</span>
               </div>
               <button
                 onClick={onClose}
-                className="p-3 rounded-2xl text-ink-400 hover:text-ink-100 hover:bg-ink-800 transition-all"
+                className="p-2 rounded-lg text-ink-400 hover:text-ink-100 hover:bg-ink-800 transition-all font-mono text-sm"
               >
-                <X className="w-5 h-5" />
+                [esc]
               </button>
             </div>
 
-            <div className="flex-1 px-6 md:px-12 py-8 max-w-4xl mx-auto w-full">
+            <div className="max-w-2xl mx-auto px-4 md:px-6 py-8 font-mono">
               {/* Search */}
               <button
                 onClick={() => { onOpenPalette(); onClose(); }}
-                className="w-full flex items-center gap-3 px-5 py-4 rounded-2xl bg-ink-900 border border-ink-800 text-ink-500 hover:text-ink-300 hover:border-ink-700 transition-all mb-12"
+                className="w-full flex items-center gap-3 px-4 py-3 rounded-lg bg-ink-900 border border-ink-800 text-ink-500 hover:text-ink-300 hover:border-ink-700 transition-all mb-6 text-sm"
               >
-                <Search className="w-5 h-5" />
-                <span className="flex-1 text-left">Search anything…</span>
-                <kbd className="px-2 py-1 bg-ink-800 rounded-lg text-xs text-ink-500 font-mono">⌘K</kbd>
+                <Search className="w-4 h-4" />
+                <span className="flex-1 text-left">search...</span>
+                <kbd className="px-1.5 py-0.5 bg-ink-800 rounded text-[10px] text-ink-500">⌘K</kbd>
               </button>
 
               {/* New chat */}
               <button
                 onClick={() => { onNewChat(); onClose(); }}
-                className="w-full btn-primary flex items-center justify-center gap-2 py-4 mb-12"
+                className="w-full btn-primary flex items-center justify-center gap-2 mb-8"
               >
-                <Plus className="w-5 h-5" />
-                New conversation
+                <Plus className="w-4 h-4" />
+                new_conversation
               </button>
 
               {/* Navigation */}
-              <nav className="space-y-2 mb-12">
+              <nav className="space-y-1 mb-8">
                 {navItems.map((item, i) => {
                   const isActive = location.pathname === item.path;
                   return (
                     <motion.div
                       key={item.path}
-                      initial={{ opacity: 0, x: -20 }}
+                      initial={{ opacity: 0, x: -16 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.1 + i * 0.08, duration: 0.4 }}
+                      transition={{ delay: 0.05 + i * 0.05, duration: 0.3 }}
                     >
                       <Link
                         to={item.path}
                         onClick={onClose}
-                        className={`group flex items-center gap-6 px-4 py-5 rounded-2xl transition-all duration-300 ${
+                        className={`group flex items-center gap-4 px-3 py-3 rounded-lg transition-all ${
                           isActive ? 'bg-ink-900' : 'hover:bg-ink-900/60'
                         }`}
                       >
-                        <span className="text-xs font-mono text-ink-600 w-8">{item.number}</span>
-                        <item.icon className={`w-5 h-5 ${isActive ? 'text-copper-soft' : 'text-ink-500 group-hover:text-ink-300'}`} />
-                        <span className={`serif-display text-3xl md:text-4xl transition-colors ${
-                          isActive ? 'text-ink-100' : 'text-ink-400 group-hover:text-ink-200'
-                        }`}>
-                          {item.label}
-                        </span>
+                        <span className="text-amber/40 text-sm w-6">{String(i + 1).padStart(2, '0')}</span>
+                        <div>
+                          <div className={`text-sm ${isActive ? 'text-amber' : 'text-ink-300 group-hover:text-ink-100'}`}>
+                            {item.cmd}
+                          </div>
+                          <div className="text-ink-600 text-xs">{item.label}</div>
+                        </div>
                       </Link>
                     </motion.div>
                   );
                 })}
               </nav>
 
-              {/* Recent conversations */}
+              {/* Recent */}
               {conversations.length > 0 && (
                 <div>
-                  <div className="text-[10px] text-ink-600 uppercase tracking-[0.3em] mb-4 font-medium">
-                    Recent conversations
-                  </div>
+                  <div className="label mb-3">// recent</div>
                   <div className="space-y-1">
                     {conversations.slice(0, 5).map((conv, i) => (
                       <motion.div
                         key={conv.id}
-                        initial={{ opacity: 0, x: -20 }}
+                        initial={{ opacity: 0, x: -16 }}
                         animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.4 + i * 0.05, duration: 0.4 }}
-                        className={`group flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all ${
+                        transition={{ delay: 0.3 + i * 0.04, duration: 0.3 }}
+                        className={`group flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all text-sm ${
                           activeId === conv.id && location.pathname === '/chat'
                             ? 'bg-ink-900'
                             : 'hover:bg-ink-900/60'
                         }`}
                         onClick={() => { onSelectConversation(conv.id); onClose(); }}
                       >
-                        <MessageSquare className="w-4 h-4 text-ink-600 shrink-0" />
-                        <span className="text-sm text-ink-400 group-hover:text-ink-200 truncate flex-1 transition-colors">
+                        <MessageSquare className="w-3.5 h-3.5 text-ink-600 shrink-0" />
+                        <span className="text-ink-400 group-hover:text-ink-200 truncate flex-1 transition-colors">
                           {conv.title}
                         </span>
                         <button
@@ -147,9 +142,9 @@ export function MenuOverlay({
                             e.stopPropagation();
                             onDeleteConversation(conv.id);
                           }}
-                          className="opacity-0 group-hover:opacity-100 p-1.5 rounded-lg hover:bg-ink-800 text-ink-600 hover:text-ink-400 transition-all"
+                          className="opacity-0 group-hover:opacity-100 p-1 rounded hover:bg-ink-800 text-ink-600 hover:text-ink-400 transition-all"
                         >
-                          <X className="w-3.5 h-3.5" />
+                          <X className="w-3 h-3" />
                         </button>
                       </motion.div>
                     ))}
